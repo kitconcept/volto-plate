@@ -9,6 +9,11 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a44 (2026-12-07)
+
+No significant changes.
+
+
 ## 1.0.0a43 (2026-11-18)
 
 

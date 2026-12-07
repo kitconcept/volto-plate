@@ -8,6 +8,20 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.44 (2026-12-07)
+
+
+### Feature
+
+- Hide the floating toolbar when the selection is inside a code block. @Tishasoumya-02 
+
+
+### Bugfix
+
+- Fix blockquote border and alignment @iRohitSingh 
+- Fix discussion popover width and prevent horizontal scrolling @iRohitSingh 
+- Kept the content styles of `@plone/plate` off Volto's own elements that share Plate's class names: the text editor of Volto's text blocks (`slate-editor`) and the view of its table block (`slate-table`). Their `overflow: hidden` hid the slash menu of Volto's text blocks and stopped them from wrapping around floated images in the editor, and the table block got extra padding. @sneridagh 
+
 ## 1.0.0-alpha.43 (2026-11-18)
 
 No significant changes.
