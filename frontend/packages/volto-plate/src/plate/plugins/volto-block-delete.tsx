@@ -29,7 +29,6 @@ const messages = defineMessages({
   },
 });
 
-
 const isSelectionInBlock = (
   children: Value,
   selection: TSelection,
@@ -72,7 +71,6 @@ function BlockDeleteButton({ editor, element }: PlateElementProps) {
   const selected = hasCaret || isBlockSelected;
 
   const [root, setRoot] = React.useState<HTMLElement | null>(null);
-
 
   React.useEffect(() => {
     setRoot(selected ? editor.api.toDOMNode(element) ?? null : null);
