@@ -622,11 +622,30 @@
     padding-bottom: 0 !important;
   }
 
-  /* Aurora's drag wrapper is `flow-root`, which contains floated (aligned)
-     images, so the next block starts below them instead of wrapping beside
-     them as in the view. */
   .typeset .slate-blockWrapper {
     display: block;
+  }
+
+  .typeset [contenteditable='false']:has(+ .slate-blockWrapper) {
+    .block-inner-container {
+      padding-bottom: 0 !important;
+    }
+
+    [data-slot='block-selection'] {
+      display: none;
+    }
+  }
+
+  .typeset [data-slot='block-selection'] {
+    border: 1px solid rgb(120, 192, 215);
+    border-radius: 3px;
+    background: none;
+  }
+
+  .typeset .slate-dropLine {
+    height: 4px;
+    border-radius: 3px;
+    background: #ddd;
   }
 
   /* VLT styles blockquotes from `#page-document blockquote` (18px/40px). That
