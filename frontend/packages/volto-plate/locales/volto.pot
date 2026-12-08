@@ -23,6 +23,11 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+#. Default: "Delete block"
+#: plate/plugins/volto-block-delete
+msgid "Delete block"
+msgstr ""
+
 #. Default: "Diagram"
 #: plate/wiki/slash-menu
 msgid "Diagram"

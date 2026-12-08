@@ -21,6 +21,11 @@ msgstr "Alle annehmen"
 msgid "Close"
 msgstr "Schließen"
 
+#. Default: "Delete block"
+#: plate/plugins/volto-block-delete
+msgid "Delete block"
+msgstr "Block löschen"
+
 #. Default: "Diagram"
 #: plate/wiki/slash-menu
 msgid "Diagram"

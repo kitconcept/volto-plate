@@ -42,6 +42,7 @@ import { VoltoLinkKit } from '../plugins/volto-link-kit';
 import { VoltoMentionKit } from '../plugins/volto-mention-kit';
 import { voltoCommentPlugin } from '../plugins/comment-resolution';
 import { SidebarPlugin } from '../plugins/volto-sidebar';
+import { VoltoBlockDeletePlugin } from '../plugins/volto-block-delete';
 import { DateKit } from '../plugins/date-kit';
 import { slashMenu } from '../wiki/slash-menu';
 import { WikiSlashInputElement } from '../wiki/date-slash-input';
@@ -111,6 +112,7 @@ export const WikiEditorKit = [
   // UI
   ...BlockPlaceholderKit,
   ...VoltoFloatingToolbarKit,
+  VoltoBlockDeletePlugin,
 ];
 
 export type MyEditor = TPlateEditor<Value, (typeof WikiEditorKit)[number]>;
