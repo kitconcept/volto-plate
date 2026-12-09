@@ -11,7 +11,7 @@ These instructions apply to the whole `volto-plate` monorepo unless a deeper `AG
 - `frontend/`: Volto add-on workspace, managed with `pnpm`
 - Prefer the repo `Makefile` targets over ad-hoc commands. The Makefiles already encode the supported bootstrap, test, lint, and acceptance flows.
 
-- `frontend/aurora` is a local checkout of the Plone Aurora repository where the codebase for `@plone/plate` and `@plone/helpers` are developed. It is not a dependency of the main repo, but it is used for local development and testing of the frontend add-on. Ideally we should not change anything from this checkout, but if we do, we should make sure to keep it in sync with the upstream repository and ask for permission first.
+- `@plone/plate`, `@plone/helpers`, `@plone/icons` and `@plone/quanta` are developed in the Plone Aurora repository (https://github.com/plone/aurora) and installed from their npm releases, pinned in `frontend/packages/volto-plate/package.json`. Bump them together to the versions of one Aurora release, and re-sync the shadowed components under `src/customizations/@plone/plate` with the new upstream files.
 
 ## Required Tooling
 

@@ -53,7 +53,7 @@ debug-settings:  ## Debug settings
 .PHONY: clean
 clean: ## Clean environment
 	@echo "$(RED)==> Cleaning Volto core and node_modules$(RESET)"
-	rm -rf aurora core node_modules
+	rm -rf core node_modules
 
 .PHONY: install
 install: ## Installs the add-on in a development environment
@@ -76,14 +76,8 @@ core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 core/packages/components/dist: $(shell find core/packages/components/src -type f)
 	pnpm --filter @plone/components build
 
-aurora/packages/helpers/dist: $(shell find aurora/packages/helpers/src -type f)
-	pnpm --filter @plone/helpers build
-
-aurora/packages/icons/dist: $(shell find aurora/packages/icons/src -type f)
-	pnpm --filter @plone/icons build
-
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist aurora/packages/helpers/dist aurora/packages/icons/dist ## Build dependencies
+build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Sync i18n
