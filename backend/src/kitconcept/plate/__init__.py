@@ -5,7 +5,7 @@ from zope.i18nmessageid import MessageFactory
 import logging
 
 
-__version__ = "1.0.0a44"
+__version__ = "1.0.0a45"
 
 PACKAGE_NAME = "kitconcept.plate"
 

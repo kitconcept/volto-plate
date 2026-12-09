@@ -1,1 +1,0 @@
-Documented that the Aurora packages are installed from their npm releases, and how to upgrade them, instead of the `frontend/aurora` checkout. @sneridagh
