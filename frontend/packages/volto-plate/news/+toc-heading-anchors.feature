@@ -1,1 +1,0 @@
-Link the entries of the table of contents to their headings with a URL fragment (`#<block id>`), so a link to a section can be copied and shared, and clicking an entry shows its anchor in the URL. @sneridagh

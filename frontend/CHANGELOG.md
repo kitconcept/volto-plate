@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.47 (2026-12-10)
+
+
+### Feature
+
+- Link the entries of the table of contents to their headings with a URL fragment (`#<block id>`), so a link to a section can be copied and shared, and clicking an entry shows its anchor in the URL. @sneridagh 
+
 ## 1.0.0-alpha.46 (2026-12-10)
 
 
