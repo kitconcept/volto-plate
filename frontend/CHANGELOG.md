@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.46 (2026-12-10)
+
+
+### Feature
+
+- Enable drag and drop of blocks in the wiki editor using Plate's drag handles. @Tishasoumya-02 
+
 ## 1.0.0-alpha.45 (2026-12-09)
 
 
