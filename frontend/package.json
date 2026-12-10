@@ -1,6 +1,6 @@
 {
   "name": "@kitconcept/volto-plate-dev",
-  "version": "1.0.0-alpha.44",
+  "version": "1.0.0-alpha.45",
   "description": "An add-on that adds a Plate.js block for Volto",
   "author": "kitconcept, GmbH",
   "homepage": "https://github.com/kitconcept/volto-plate",
@@ -17,7 +17,7 @@
     "start": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto start",
     "start:prod": "pnpm --filter @plone/volto start:prod",
     "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build || true",
-    "build:deps": "pnpm --filter @plone/registry --filter @plone/components --filter @plone/helpers build",
+    "build:deps": "pnpm --filter @plone/registry --filter @plone/components build",
     "i18n": "pnpm --filter @kitconcept/volto-plate i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
     "test": "pnpm --filter @kitconcept/volto-plate exec vitest --passWithNoTests",
     "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 'packages/**/src/**/*.{js,jsx,ts,tsx}'",

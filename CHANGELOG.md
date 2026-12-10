@@ -7,6 +7,33 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0a45 (2026-12-09)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Upgrade to Plone Aurora 1.0.0-alpha.36 and install `@plone/plate`, `@plone/helpers`, `@plone/icons` and `@plone/quanta` from their npm releases instead of a checkout of the Aurora repository. Tables, code blocks and columns keep the vertical spacing that `@plone/plate`'s content styles no longer set. @sneridagh 
+
+
+
+### Project
+
+
+#### Documentation
+
+- Documented that the Aurora packages are installed from their npm releases, and how to upgrade them, instead of the `frontend/aurora` checkout. @sneridagh 
+
+
+
 ## 1.0.0a44 (2026-12-07)
 
 ### Backend

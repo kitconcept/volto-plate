@@ -7,6 +7,30 @@
 /* For now, I won't make it a dependency */
 @import './colors.css';
 @source '../**/*.{ts,tsx,js,jsx}';
+/* @plone/plate comes from npm: pnpm installs its dependencies next to it, not
+   in the `node_modules` that its `input.css` scans, so scan @plone/quanta from
+   here. */
+@source '../../node_modules/@plone/quanta/dist';
+
+/*
+ * Since @plone/plate 1.0.0-alpha.32 the content styles leave the spacing
+ * around blocks to `@plone/layout`, which Volto doesn't have. The text blocks
+ * get theirs from `typeset.scss`; give tables, code blocks and columns back
+ * the room they had before, with the same values and in the same layer.
+ */
+@layer plone-content {
+  :where(.slate-table) {
+    padding-block: calc(var(--spacing, 0.25rem) * 5);
+  }
+
+  :where(.slate-code_block) {
+    padding-block: calc(var(--spacing, 0.25rem) * 1);
+  }
+
+  :where(.slate-column) {
+    padding-top: calc(var(--spacing, 0.25rem) * 2);
+  }
+}
 
 /*
  * The content styles select Plate's class names, and Volto uses two of them

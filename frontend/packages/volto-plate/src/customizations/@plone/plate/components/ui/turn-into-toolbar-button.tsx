@@ -1,12 +1,14 @@
 /**
  * OVERRIDE turn-into-toolbar-button.tsx
- * REASON: Remove the "Toggle list" item, the toggle plugin is not part of the wiki editor preset.
- * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.24/packages/plate/components/ui/turn-into-toolbar-button.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.24
+ * REASON: Remove the "Toggle list" and "Grid" items, their plugins are not part of the wiki editor preset.
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.36/packages/plate/components/ui/turn-into-toolbar-button.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.36
  * DATE: 2026-10-07
  * DEVELOPER: @sneridagh
  * CHANGELOG:
  *  - Remove the "Toggle list" item @sneridagh
+ *  - Sync with @plone/plate 1.0.0-alpha.36, leaving out its new "Grid" item:
+ *    the grid plugin is not part of the wiki editor preset either @sneridagh
  *
  */
 import * as React from 'react';
