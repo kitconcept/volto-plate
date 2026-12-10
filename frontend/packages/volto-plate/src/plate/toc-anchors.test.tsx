@@ -38,6 +38,9 @@ const parseMarkup = (html: string) => ({
   tocHrefs: [...html.matchAll(/<a(?=[^>]*class="block-toc__item")[^>]*>/g)].map(
     (m) => /\shref="([^"]*)"/.exec(m[0])?.[1] ?? null,
   ),
+  tocButtons: [
+    ...html.matchAll(/<button(?=[^>]*class="block-toc__item")[^>]*>/g),
+  ].length,
   html,
 });
 
@@ -65,13 +68,14 @@ describe('table of contents anchors', () => {
     expect(html).not.toContain('href="#main"');
   });
 
-  it('renders headings without an id without an anchor or key warnings', () => {
+  it('keeps buttons for headings without an id, without key warnings', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const result = render(value.map(({ id: _id, ...node }) => node));
 
     expect(result.headingIds).toEqual([]);
     expect(result.headingsWithoutId).toBe(3);
-    expect(result.tocHrefs).toEqual([null, null, null]);
+    expect(result.tocHrefs).toEqual([]);
+    expect(result.tocButtons).toBe(3);
     expect(error).not.toHaveBeenCalled();
     error.mockRestore();
   });

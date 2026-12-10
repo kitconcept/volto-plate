@@ -2,7 +2,7 @@
  * OVERRIDE toc-node-static.tsx
  * REASON: The entries of the table of contents are links to the anchors of
  *   their headings (`#<block id>`, see the `heading-node-static.tsx` shadow)
- *   instead of buttons, so people can copy and share a link to a section, and
+ *   instead of buttons (headings without an id keep the button), so people can copy and share a link to a section, and
  *   clicking an entry shows its anchor in the URL. Port of option A of
  *   https://github.com/plone/aurora/pull/528 until Aurora settles on an
  *   anchor scheme; remove this shadow once it does.
@@ -12,12 +12,17 @@
  * DEVELOPER: @sneridagh
  * TICKET: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/888
  * CHANGELOG:
- *  - Render the entries as links to `#<block id>`, and show the anchor in the
- *    URL on click, without adding a history entry @sneridagh
+ *  - Render the entries of headings with an id as links to `#<block id>`,
+ *    and show the anchor in the URL on click, without adding a history
+ *    entry @sneridagh
+ *  - Move the click handler out of the render, shared by links and buttons
+ *  - Loop over the headings instead of `Array.from` with a callback that
+ *    returns nothing (lint) @sneridagh
  *  - Key the entries by their path, so headings with the same title or the
  *    same id don't get duplicate React keys @sneridagh
  *
  */
+import type { MouseEvent } from 'react';
 import type { SlateEditor, TElement } from 'platejs';
 import type { SlateElementProps } from 'platejs/static';
 
@@ -36,60 +41,34 @@ export function TocElementStatic(props: SlateElementProps) {
       <BlockInnerContainer>
         <div>
           {headingList.length > 0 ? (
-            headingList.map((item) => (
-              // START CUSTOMIZATION
-              <a
-                key={item.path.join('-')}
-                href={item.id ? `#${item.id}` : undefined}
-                className="block-toc__item"
-                data-depth={item.depth}
-                // This handler mocks the behaviour inside the edit view,
-                // since the heading highlighting is coupled to the editor
-                onClick={(event) => {
-                  // Opening the link in a new tab or window stays native.
-                  if (
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                  ) {
-                    return;
-                  }
-                  const el = document.querySelector<HTMLElement>(
-                    `[data-block-id="${item.id}"]`,
-                  );
-                  if (!el) return;
-                  event.preventDefault();
-                  // Shows the anchor in the URL, only if a heading renders it
-                  // (the document title does not). Replaces the entry instead
-                  // of pushing one, so clicking through the contents does not
-                  // fill the history, and keeps the router's state.
-                  if (item.id && document.getElementById(item.id)) {
-                    window.history.replaceState(
-                      window.history.state,
-                      '',
-                      `#${item.id}`,
-                    );
-                  }
-                  // END CUSTOMIZATION
-                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  const overlay = document.createElement('div');
-                  overlay.className = 'block-toc__highlight';
-                  overlay.dataset.slot = 'block-selection';
-                  el.appendChild(overlay);
-                  const dismiss = () => {
-                    overlay.remove();
-                    document.removeEventListener('mousedown', dismiss);
-                  };
-                  document.addEventListener('mousedown', dismiss);
-                }}
-              >
-                {item.title}
-                {/* START CUSTOMIZATION */}
-              </a>
+            headingList.map(
+              (item) =>
+                // START CUSTOMIZATION
+                // A heading with an id gets a link to its anchor; one without
+                // (as in some imported content) keeps the button.
+                item.id ? (
+                  <a
+                    key={item.path.join('-')}
+                    href={`#${item.id}`}
+                    className="block-toc__item"
+                    data-depth={item.depth}
+                    onClick={(event) => jumpToHeading(item, event)}
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  <button
+                    key={item.path.join('-')}
+                    type="button"
+                    className="block-toc__item"
+                    data-depth={item.depth}
+                    onClick={(event) => jumpToHeading(item, event)}
+                  >
+                    {item.title}
+                  </button>
+                ),
               // END CUSTOMIZATION
-            ))
+            )
           ) : (
             <div className="block-toc__empty">
               Create a heading to display the table of contents.
@@ -101,6 +80,45 @@ export function TocElementStatic(props: SlateElementProps) {
     </SlateElement>
   );
 }
+
+// START CUSTOMIZATION
+// This handler mocks the behaviour inside the edit view, since the heading
+// highlighting is coupled to the editor.
+const jumpToHeading = (item: Heading, event: MouseEvent<HTMLElement>) => {
+  // Opening the link in a new tab or window stays native.
+  if (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+  const el = document.querySelector<HTMLElement>(
+    `[data-block-id="${item.id}"]`,
+  );
+  if (!el) return;
+  event.preventDefault();
+  // Shows the anchor in the URL, only if a heading renders it (the document
+  // title does not). Replaces the entry instead of pushing one, so clicking
+  // through the contents does not fill the history, and keeps the router's
+  // state.
+  if (item.id && document.getElementById(item.id)) {
+    window.history.replaceState(window.history.state, '', `#${item.id}`);
+  }
+  // END CUSTOMIZATION
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const overlay = document.createElement('div');
+  overlay.className = 'block-toc__highlight';
+  overlay.dataset.slot = 'block-selection';
+  el.appendChild(overlay);
+  const dismiss = () => {
+    overlay.remove();
+    document.removeEventListener('mousedown', dismiss);
+  };
+  document.addEventListener('mousedown', dismiss);
+};
 
 const headingDepth: Record<string, number> = {
   h1: 1,
@@ -129,7 +147,11 @@ const getHeadingList = (editor?: SlateEditor) => {
 
   if (!values) return [];
 
-  Array.from(values, ([node, path]) => {
+  // START CUSTOMIZATION
+  // A loop instead of `Array.from` with a callback that returns nothing,
+  // which the lint rules of this repo reject.
+  for (const [node, path] of values) {
+    // END CUSTOMIZATION
     const { type } = node;
     const title = NodeApi.string(node);
     const depth = headingDepth[type];
@@ -138,7 +160,7 @@ const getHeadingList = (editor?: SlateEditor) => {
     if (title) {
       headingList.push({ id, depth, path, title, type });
     }
-  });
+  }
 
   return headingList;
 };
