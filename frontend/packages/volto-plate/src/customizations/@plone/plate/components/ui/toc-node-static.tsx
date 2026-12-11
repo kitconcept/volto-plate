@@ -20,6 +20,8 @@
  *    returns nothing (lint) @sneridagh
  *  - Key the entries by their path, so headings with the same title or the
  *    same id don't get duplicate React keys @sneridagh
+ *  - Remove the highlight overlay left on the heading after a click, since
+ *    the editor no longer highlights it either @iFlameing
  *
  */
 import type { MouseEvent } from 'react';
@@ -109,15 +111,10 @@ const jumpToHeading = (item: Heading, event: MouseEvent<HTMLElement>) => {
   }
   // END CUSTOMIZATION
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const overlay = document.createElement('div');
-  overlay.className = 'block-toc__highlight';
-  overlay.dataset.slot = 'block-selection';
-  el.appendChild(overlay);
-  const dismiss = () => {
-    overlay.remove();
-    document.removeEventListener('mousedown', dismiss);
-  };
-  document.addEventListener('mousedown', dismiss);
+  // START CUSTOMIZATION
+  // No highlight overlay on the heading: the editor's `flashTarget` shows
+  // nothing either, so this would leave a highlight edit mode doesn't have.
+  // END CUSTOMIZATION
 };
 
 const headingDepth: Record<string, number> = {
