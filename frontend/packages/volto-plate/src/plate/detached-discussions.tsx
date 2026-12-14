@@ -82,6 +82,7 @@ const getDetachedByBlock = (
 
     if (!blockId || !isCommentThread(discussion) || anchoredIds.has(id)) return;
 
+    // Add the thread id to its block's ids, one per line.
     byBlock[blockId] = byBlock[blockId] ? `${byBlock[blockId]}\n${id}` : id;
   });
 
