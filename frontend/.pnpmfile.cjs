@@ -15,10 +15,8 @@ function loadCatalog(relativePath) {
 }
 
 const coreCatalog = loadCatalog('./core/catalog.json');
-const auroraCatalog = loadCatalog('./aurora/catalog.json');
 const mergedCatalog = {
   ...coreCatalog,
-  ...auroraCatalog,
 };
 
 module.exports = {

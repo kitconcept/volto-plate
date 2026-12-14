@@ -176,7 +176,13 @@ test('Public view table of contents jumps to the headings', async ({
   const heading = content.locator('h2', { hasText: 'Far away section' });
   await expect(heading).not.toBeInViewport();
 
-  await content.getByRole('button', { name: 'Far away section' }).click();
+  await expect(heading).toHaveAttribute('id', 'far-away-section');
+  const entry = content.getByRole('link', { name: 'Far away section' });
+  await expect(entry).toHaveAttribute('href', '#far-away-section');
+
+  await entry.click();
 
   await expect(heading).toBeInViewport();
+  // The anchor shows in the URL, so the link to the section can be shared.
+  await expect(page).toHaveURL(/#far-away-section$/);
 });
