@@ -13,6 +13,7 @@ import {
   serializeDiscussions,
 } from '../../plate/discussion-data';
 import { PlatePluginsProvider } from '../../plate/context/PlatePluginsProvider';
+import { DetachedDiscussionsTracker } from '../../plate/detached-discussions';
 import {
   TITLE_BLOCK_TYPE,
   TitleMetadataContext,
@@ -197,6 +198,7 @@ const PlateEditorForm = (props: PlateEditorFormProps) => {
             }}
           >
             <InitialEditorFocus />
+            <DetachedDiscussionsTracker />
           </PlateEditor>
         </PlatePluginsProvider>
       </TitleMetadataContext.Provider>
