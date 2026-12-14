@@ -1449,4 +1449,82 @@ test.describe('Plate discussions and suggestions', () => {
     await page.goto(contentPath, { waitUntil: 'networkidle' });
     await expect(trigger).toBeVisible();
   });
+
+  test('keeps a comment visible and editable after its text is removed', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const commentText = 'Comment on removed text';
+    const { contentPath } = await openWikiPageEditor(page, {
+      contentId: 'discussion-detached',
+      contentTitle: 'Discussion detached',
+      bodyModifier: withSomersaultDiscussionFixture({
+        bodyText: 'Discuss this paragraph',
+        commentText,
+      }),
+    });
+    const dialog = page.getByRole('dialog');
+
+    await selectParagraphText(page, { start: 0, end: 'Discuss'.length });
+    await page.keyboard.press('Backspace');
+
+    // The mark is gone, the thread stays under the block's comment icon.
+    await expect(page.locator('[data-comment-id="discussion1"]')).toHaveCount(
+      0,
+    );
+    await page.getByRole('button', { name: '1' }).click();
+    await expect(dialog.getByText(commentText)).toBeVisible();
+    await expect(dialog.getByText('Discuss', { exact: true })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Resolve' })).toBeVisible();
+
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await page.locator('#toolbar-save').click();
+    await page.waitForURL(contentPath, { waitUntil: 'load', timeout: 30_000 });
+
+    // View mode: on the same block, and can be replied to and resolved.
+    await page.goto(contentPath, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: '1' }).click();
+    await expect(dialog.getByText(commentText)).toBeVisible();
+
+    await dialog.getByRole('textbox').last().click();
+    await page.keyboard.type('Reply on removed text');
+    await page.keyboard.press('Enter');
+    await expect(dialog.getByText('Reply on removed text')).toBeVisible();
+
+    await dialog.getByRole('button', { name: 'Resolve' }).click();
+    await expect(dialog.getByText('Resolved by Admin')).toBeVisible();
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: '2' }).click();
+    await expect(dialog.getByText('Reply on removed text')).toBeVisible();
+    await expect(dialog.getByText('Resolved by Admin')).toBeVisible();
+  });
+
+  test('hides a comment whose whole paragraph is deleted', async ({ page }) => {
+    const commentText = 'Comment on a removed paragraph';
+    const { contentPath } = await openWikiPageEditor(page, {
+      contentId: 'discussion-block-deleted',
+      contentTitle: 'Discussion block deleted',
+      bodyModifier: withSomersaultDiscussionFixture({
+        bodyText: 'Discuss this paragraph',
+        commentText,
+      }),
+    });
+    const editorHandle = await getEditorHandle(
+      page,
+      page.locator('.slate-editor[data-slate-editor]'),
+    );
+
+    await expect(page.getByRole('button', { name: '1' })).toBeVisible();
+    await editorHandle.evaluate((editor: any) => {
+      editor.tf.removeNodes({ at: [1] });
+    });
+    await expect(page.getByRole('button', { name: '1' })).toBeHidden();
+
+    await page.locator('#toolbar-save').click();
+    await page.waitForURL(contentPath, { waitUntil: 'load', timeout: 30_000 });
+    await page.goto(contentPath, { waitUntil: 'networkidle' });
+    await expect(page.getByText('Discuss this paragraph')).toBeHidden();
+    await expect(page.getByRole('button', { name: '1' })).toBeHidden();
+  });
 });

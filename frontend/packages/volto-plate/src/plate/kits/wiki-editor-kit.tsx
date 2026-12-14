@@ -41,6 +41,7 @@ import { VoltoPasteTitlePlugin } from '../plugins/volto-paste-title';
 import { VoltoLinkKit } from '../plugins/volto-link-kit';
 import { VoltoMentionKit } from '../plugins/volto-mention-kit';
 import { voltoCommentPlugin } from '../plugins/comment-resolution';
+import { detachedDiscussionPlugin } from '../detached-discussions';
 import { SidebarPlugin } from '../plugins/volto-sidebar';
 import { DateKit } from '../plugins/date-kit';
 import { slashMenu } from '../wiki/slash-menu';
@@ -88,6 +89,7 @@ export const WikiEditorKit = [
   ...SuggestionKit,
   discussionPlugin.configure({ render: discussionSlotRender(BlockDiscussion) }),
   voltoCommentPlugin,
+  detachedDiscussionPlugin,
 
   // Editing
   ...WikiSlashKit,

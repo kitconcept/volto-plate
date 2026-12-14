@@ -20,6 +20,8 @@
  *    replies and deletions update the count @iFlameing
  *  - Position discussion popovers above their selected text anchors.
  *  - Allow bulk suggestion actions to wrap within the discussion popover @iRohitSingh
+ *  - Keep threads whose text was removed under the comment icon of the block
+ *    the text was in @Tishasoumya-02
  *
  */
 import * as React from 'react';
@@ -60,6 +62,7 @@ import {
   useDiscussionResolution,
 } from '../../../../../plate/plugins/comment-resolution';
 import { countDiscussionComments } from '../../../../../plate/discussion-data';
+import { useBlockDetachedDiscussions } from '../../../../../plate/detached-discussions';
 // === END CUSTOMIZATION ===
 
 import { Button } from '@plone/plate/components/ui/button';
@@ -411,7 +414,12 @@ export const BlockDiscussion: RenderNodeWrapper<AnyPluginConfig> = (props) => {
     suggestionNodes.length === 0 &&
     !draftCommentNode
   ) {
-    return;
+    // === START CUSTOMIZATION === Threads whose text was removed stay here
+    // eslint-disable-next-line react/display-name
+    return (props) => (
+      <DetachedBlockDiscussion blockPath={blockPath} {...props} />
+    );
+    // === END CUSTOMIZATION ===
   }
 
   // eslint-disable-next-line react/display-name
@@ -426,11 +434,37 @@ export const BlockDiscussion: RenderNodeWrapper<AnyPluginConfig> = (props) => {
   );
 };
 
+// === START CUSTOMIZATION ===
+// A block without comment marks shows the discussion only for the threads
+// whose text was removed from it.
+function DetachedBlockDiscussion(
+  props: PlateElementProps & { blockPath: Path },
+) {
+  const detachedDiscussions = useBlockDetachedDiscussions(
+    props.element.id as string | undefined,
+  );
+
+  if (detachedDiscussions.length === 0) return <>{props.children}</>;
+
+  return (
+    <BlockCommentContent
+      {...props}
+      commentNodes={[]}
+      draftCommentNode={undefined}
+      suggestionNodes={[]}
+    />
+  );
+}
+// === END CUSTOMIZATION ===
+
 const BlockCommentContent = ({
   blockPath,
   children,
   commentNodes,
   draftCommentNode,
+  // === START CUSTOMIZATION === The block id, for its detached threads
+  element,
+  // === END CUSTOMIZATION ===
   suggestionNodes,
 }: PlateElementProps & {
   blockPath: Path;
@@ -454,7 +488,13 @@ const BlockCommentContent = ({
   // === END CUSTOMIZATION ===
 
   const resolvedSuggestions = useResolveSuggestion(suggestionNodes, blockPath);
-  const resolvedDiscussions = useResolvedDiscussion(commentNodes, blockPath);
+  // === START CUSTOMIZATION === Also the threads whose text was removed
+  const anchoredDiscussions = useResolvedDiscussion(commentNodes, blockPath);
+  const detachedDiscussions = useBlockDetachedDiscussions(
+    element.id as string | undefined,
+  );
+  const resolvedDiscussions = [...anchoredDiscussions, ...detachedDiscussions];
+  // === END CUSTOMIZATION ===
 
   const suggestionsCount = resolvedSuggestions.length;
   const discussionsCount = resolvedDiscussions.length;
