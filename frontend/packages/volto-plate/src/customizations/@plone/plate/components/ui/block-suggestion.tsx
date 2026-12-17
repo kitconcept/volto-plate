@@ -1,13 +1,14 @@
 /**
  * OVERRIDE block-suggestion.tsx
  * REASON: Add Person Pill component to render the suggestion author instead of the Avatar/AvatarFallback initial-letter avatar.
- * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.13/packages/plate/components/ui/block-suggestion.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.13
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.36/packages/plate/components/ui/block-suggestion.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.36
  * DATE: 2026-08-25
  * DEVELOPER: @iFlameing
  * PULL REQUEST: https://github.com/kitconcept/volto-plate/pull/55
  * CHANGELOG:
  *  - Render suggestion author with PersonPill instead of initials avatar (#55) @iFlameing
+ *  - Sync with @plone/plate 1.0.0-alpha.36: drop the image label @sneridagh
  *
  */
 import * as React from 'react';
@@ -76,7 +77,6 @@ const TYPE_TEXT_MAP: Record<string, (node?: TElement) => string> = {
   [KEYS.h5]: () => `Heading 5`,
   [KEYS.h6]: () => `Heading 6`,
   [KEYS.hr]: () => 'Horizontal Rule',
-  [KEYS.img]: () => 'Image',
   [KEYS.mediaEmbed]: () => 'Media',
   [KEYS.p]: (node) => {
     if (node?.[KEYS.listType] === KEYS.listTodo) return 'Todo List';

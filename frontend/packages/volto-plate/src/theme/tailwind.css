@@ -7,6 +7,55 @@
 /* For now, I won't make it a dependency */
 @import './colors.css';
 @source '../**/*.{ts,tsx,js,jsx}';
+/* @plone/plate comes from npm: pnpm installs its dependencies next to it, not
+   in the `node_modules` that its `input.css` scans, so scan @plone/quanta from
+   here. */
+@source '../../node_modules/@plone/quanta/dist';
+
+/*
+ * Since @plone/plate 1.0.0-alpha.32 the content styles leave the spacing
+ * around blocks to `@plone/layout`, which Volto doesn't have. The text blocks
+ * get theirs from `typeset.scss`; give tables, code blocks and columns back
+ * the room they had before, with the same values and in the same layer.
+ */
+@layer plone-content {
+  :where(.slate-table) {
+    padding-block: calc(var(--spacing, 0.25rem) * 5);
+  }
+
+  :where(.slate-code_block) {
+    padding-block: calc(var(--spacing, 0.25rem) * 1);
+  }
+
+  :where(.slate-column) {
+    padding-top: calc(var(--spacing, 0.25rem) * 2);
+  }
+}
+
+/*
+ * The content styles select Plate's class names, and Volto uses two of them
+ * for its own elements: `slate-editor` wraps volto-slate's text editor, and
+ * `slate-table` wraps the view of Volto's table block. Their `overflow: hidden`
+ * clipped the slash menu of Volto's text blocks and stopped them from wrapping
+ * around floated images in the editor.
+ *
+ * Plate's elements always carry a Slate data attribute (`data-slate-editor` on
+ * the editor root, `data-slate-node` on every element), Volto's wrappers
+ * don't. For them, roll back every declaration of this layer, so they keep
+ * Volto's styles. The rules sit in the same layer, after the import, and are
+ * more specific than its `:where()` selectors.
+ *
+ * The third shared name, `block-inner-container`, is shared on purpose: this
+ * add-on lays it out the same way for every Volto block (`_main.scss`).
+ */
+@layer plone-content {
+  .slate-editor:not([data-slate-editor]),
+  .slate-editor:not([data-slate-editor]) [data-slate-node],
+  .slate-editor:not([data-slate-editor]) strong,
+  .slate-table:not([data-slate-node]) {
+    all: revert-layer;
+  }
+}
 
 /*
  * Tailwind's `hidden` utility (`display: none`) collides with Semantic UI,

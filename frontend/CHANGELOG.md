@@ -8,6 +8,41 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.47 (2026-12-10)
+
+
+### Feature
+
+- Link the entries of the table of contents to their headings with a URL fragment (`#<block id>`), so a link to a section can be copied and shared, and clicking an entry shows its anchor in the URL. @sneridagh 
+
+## 1.0.0-alpha.46 (2026-12-10)
+
+
+### Feature
+
+- Enable drag and drop of blocks in the wiki editor using Plate's drag handles. @Tishasoumya-02 
+
+## 1.0.0-alpha.45 (2026-12-09)
+
+
+### Internal
+
+- Upgrade to Plone Aurora 1.0.0-alpha.36 and install `@plone/plate`, `@plone/helpers`, `@plone/icons` and `@plone/quanta` from their npm releases instead of a checkout of the Aurora repository. Tables, code blocks and columns keep the vertical spacing that `@plone/plate`'s content styles no longer set. @sneridagh 
+
+## 1.0.0-alpha.44 (2026-12-07)
+
+
+### Feature
+
+- Hide the floating toolbar when the selection is inside a code block. @Tishasoumya-02 
+
+
+### Bugfix
+
+- Fix blockquote border and alignment @iRohitSingh 
+- Fix discussion popover width and prevent horizontal scrolling @iRohitSingh 
+- Kept the content styles of `@plone/plate` off Volto's own elements that share Plate's class names: the text editor of Volto's text blocks (`slate-editor`) and the view of its table block (`slate-table`). Their `overflow: hidden` hid the slash menu of Volto's text blocks and stopped them from wrapping around floated images in the editor, and the table block got extra padding. @sneridagh 
+
 ## 1.0.0-alpha.43 (2026-11-18)
 
 No significant changes.
