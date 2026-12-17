@@ -70,12 +70,10 @@ When developing `@kitconcept/volto-plate`, we have to keep in mind the three sce
 
 ### `@plone/plate` development
 
-A checkout of `Plone Aurora` is included in the repo under `frontend/aurora`, which is used for local development and testing of the frontend add-on.
-We are developing `@plone/plate` at the same time (if needed) that we are developing `@kitconcept/volto-plate`.
-We should avoid changing anything in this checkout, only if it makes sense or the feature that we are building will be shared between Aurora and volto-plate.
-But if we do, we should make sure to keep it in sync with the upstream repository and that everything is tested and keeps working in Plone Aurora as expected.
-For any changes merged, we should also release `@plone/plate` and `@plone/helpers` to npm.
-Afterwards, when we release a new version of `@kitconcept/volto-plate`, the updated versions of `@plone/plate` and `@plone/helpers` will make it into the release.
+`@plone/plate`, `@plone/helpers`, `@plone/icons` and `@plone/quanta` are developed in the [Plone Aurora](https://github.com/plone/aurora) repository, and `@kitconcept/volto-plate` installs their npm releases, pinned in `frontend/packages/volto-plate/package.json`.
+To upgrade Aurora, bump them together to the versions of the same Aurora release, and check the components shadowed under `src/customizations/@plone/plate` against the new upstream files.
+We should avoid changing these packages from volto-plate, only if it makes sense or the feature that we are building will be shared between Aurora and volto-plate.
+If we do, the change goes to Aurora first, tested so that it keeps working in Plone Aurora as expected, and released to npm; then we bump the versions here.
 
 ### Local development of `@kitconcept/volto-plate`
 
@@ -163,7 +161,6 @@ The docs come from `*.block.md` files. The document and most elements are docume
 - `backend/`: Plone package `kitconcept.plate`, site bootstrap, example content, upgrades, and tests
 - `frontend/`: Volto workspace used to develop and test the add-on
 - `frontend/packages/volto-plate/`: the actual frontend add-on source
-- `frontend/aurora/`: local checkout used during development for `@plone/plate` and `@plone/helpers`
 - `devops/`: container and stack support files
 
 ## Requirements

@@ -7,6 +7,83 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0a47 (2026-12-10)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Feature
+
+- Link the entries of the table of contents to their headings with a URL fragment (`#<block id>`), so a link to a section can be copied and shared, and clicking an entry shows its anchor in the URL. @sneridagh 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
+## 1.0.0a46 (2026-12-10)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Feature
+
+- Enable drag and drop of blocks in the wiki editor using Plate's drag handles. @Tishasoumya-02 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
+## 1.0.0a45 (2026-12-09)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Upgrade to Plone Aurora 1.0.0-alpha.36 and install `@plone/plate`, `@plone/helpers`, `@plone/icons` and `@plone/quanta` from their npm releases instead of a checkout of the Aurora repository. Tables, code blocks and columns keep the vertical spacing that `@plone/plate`'s content styles no longer set. @sneridagh 
+
+
+
+### Project
+
+
+#### Documentation
+
+- Documented that the Aurora packages are installed from their npm releases, and how to upgrade them, instead of the `frontend/aurora` checkout. @sneridagh 
+
+
+
 ## 1.0.0a44 (2026-12-07)
 
 ### Backend

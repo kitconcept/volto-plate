@@ -611,6 +611,43 @@
     transition: none;
   }
 
+  /* The drag handle wraps every block in its own `.slate-blockWrapper`, VLT should add padding-bottom only to the last block and not to the others. */
+  .typeset
+    .slate-blockWrapper
+    > .block:last-child
+    .block-inner-container:not(
+      :last-child > .slate-blockWrapper > .block *,
+      :not(.slate-blockWrapper) > .block *
+    ) {
+    padding-bottom: 0 !important;
+  }
+
+  .typeset .slate-blockWrapper {
+    display: block;
+  }
+
+  .typeset [contenteditable='false']:has(+ .slate-blockWrapper) {
+    .block-inner-container {
+      padding-bottom: 0 !important;
+    }
+
+    [data-slot='block-selection'] {
+      display: none;
+    }
+  }
+
+  .typeset [data-slot='block-selection'] {
+    border: 1px solid rgb(120, 192, 215);
+    border-radius: 3px;
+    background: none;
+  }
+
+  .typeset .slate-dropLine {
+    height: 4px;
+    border-radius: 3px;
+    background: #ddd;
+  }
+
   /* VLT styles blockquotes from `#page-document blockquote` (18px/40px). That
      is an ID, so no class-only rule in this file can outrank it; matching the
      ID does. The editor has no `#page-document`, where the rule above applies. */

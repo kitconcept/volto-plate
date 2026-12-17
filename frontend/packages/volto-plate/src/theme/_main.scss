@@ -67,6 +67,12 @@ body > div[id^='dmermaid-'] {
   position: initial;
 }
 
+// Plate tooltips (e.g. the block drag handle's) are `z-50`, below Volto's
+// toolbar (z-index 100), which hides them next to the editor's left edge.
+[data-slot='tooltip-content'] {
+  z-index: 101;
+}
+
 // Remove if going full BMv3
 .category-inline {
   .block-inner-container {
