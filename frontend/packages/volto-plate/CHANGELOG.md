@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.48 (2026-12-18)
+
+
+### Bugfix
+
+- Removed the highlight left on a heading after clicking its table of contents entry in view mode. @iFlameing 
+
 ## 1.0.0-alpha.47 (2026-12-10)
 
 
