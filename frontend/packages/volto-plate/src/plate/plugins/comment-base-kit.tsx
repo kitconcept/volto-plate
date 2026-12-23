@@ -51,6 +51,7 @@ import {
   voltoCommentPlugin,
 } from './comment-resolution';
 import { countDiscussionComments } from '../discussion-data';
+import { useBlockDetachedDiscussions } from '../detached-discussions';
 import { discussionSlotRender } from '../discussion-slot';
 import { useInlineComments } from '../context/InlineCommentsProvider';
 
@@ -70,7 +71,12 @@ const ReadOnlyBlockDiscussion: RenderNodeWrapper<AnyPluginConfig> = (props) => {
     ...editor.getApi(SuggestionPlugin).suggestion.nodes({ at: blockPath }),
   ];
 
-  if (commentNodes.length === 0 && suggestionNodes.length === 0) return;
+  if (commentNodes.length === 0 && suggestionNodes.length === 0) {
+    // eslint-disable-next-line react/display-name
+    return (props) => (
+      <DetachedReadOnlyBlockDiscussion blockPath={blockPath} {...props} />
+    );
+  }
 
   // eslint-disable-next-line react/display-name
   return (props) => (
@@ -82,6 +88,31 @@ const ReadOnlyBlockDiscussion: RenderNodeWrapper<AnyPluginConfig> = (props) => {
     />
   );
 };
+
+// A block without comment marks shows the discussion only for the threads
+// whose text was removed from it.
+function DetachedReadOnlyBlockDiscussion({
+  blockPath,
+  children,
+  element,
+}: React.PropsWithChildren<{ blockPath: Path; element: TElement }>) {
+  const detachedDiscussions = useBlockDetachedDiscussions(
+    element.id as string | undefined,
+  );
+
+  if (detachedDiscussions.length === 0) return <>{children}</>;
+
+  return (
+    <ReadOnlyBlockDiscussionContent
+      blockPath={blockPath}
+      commentNodes={[]}
+      element={element}
+      suggestionNodes={[]}
+    >
+      {children}
+    </ReadOnlyBlockDiscussionContent>
+  );
+}
 
 export const readOnlyDiscussionPlugin = createPlatePlugin({
   key: 'readOnlyDiscussion',
@@ -117,16 +148,25 @@ const ReadOnlyBlockDiscussionContent = ({
   blockPath,
   children,
   commentNodes,
+  element,
   suggestionNodes,
 }: React.PropsWithChildren<{
   blockPath: Path;
   commentNodes: NodeEntry<TCommentText>[];
+  element: TElement;
   suggestionNodes: NodeEntry<TElement | TSuggestionText>[];
 }>) => {
   const editor = useEditorRef();
   const { setOption: setCommentOption } = useEditorPlugin(commentPlugin);
   const { setOption: setSuggestionOption } = useEditorPlugin(suggestionPlugin);
-  const resolvedDiscussions = useResolvedDiscussion(commentNodes, blockPath);
+  const anchoredDiscussions = useResolvedDiscussion(commentNodes, blockPath);
+  const detachedDiscussions = useBlockDetachedDiscussions(
+    element.id as string | undefined,
+  );
+  const resolvedDiscussions = React.useMemo(
+    () => [...anchoredDiscussions, ...detachedDiscussions],
+    [anchoredDiscussions, detachedDiscussions],
+  );
   const resolvedSuggestions = useResolveSuggestion(suggestionNodes, blockPath);
 
   const discussionButtonRef = React.useRef<HTMLButtonElement | null>(null);
