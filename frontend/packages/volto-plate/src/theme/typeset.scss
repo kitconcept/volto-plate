@@ -9,6 +9,44 @@
 // eg. the images in the mentions are borked out and need a `not-typeset` class to be applied to them,
 // or remove the img, video where necessary from the definitions.
 
+// In the editor, the drag handle puts a block in two elements of its own:
+// `div > .slate-blockWrapper > block`. Such a block is no sibling of the next
+// one, and always a first and last child, so the rules on the place of a block
+// name both forms. The outer element says which block it holds, in
+// `data-wrapped-block-type` and, for a list item, `data-wrapped-list-style-type`.
+// The rules read these and never look into another element with `:has()`:
+// the browser would compute the styles of the whole page again on every
+// change of the document.
+
+// The wrapper of an `h1`. The title of the page is one, with the type
+// `title`: an `h2` or `h3` after it gets the space after an `h1`.
+$wrapped-h1: ":is([data-wrapped-block-type='title'], [data-wrapped-block-type='h1'])";
+// The wrappers of the headings that have the smaller space after them. The
+// title is none of them, as `.documentFirstHeading` is none without the
+// wrapper: the block after it has the space of any block. Not `^='h'`, which
+// is also a divider (`hr`).
+$wrapped-headings: ":is([data-wrapped-block-type='h1'], [data-wrapped-block-type='h2'], [data-wrapped-block-type='h3'], [data-wrapped-block-type='h4'], [data-wrapped-block-type='h5'], [data-wrapped-block-type='h6'])";
+
+// The wrapper of a paragraph that is a list item. A heading, a quote or a
+// code block can be a list item too, and is none for the spacing.
+$wrapped-list-paragraph: "[data-wrapped-block-type='p'][data-wrapped-list-style-type]";
+
+// A block that follows another one. `$wrapped-previous` is the wrapper of the
+// previous block, `$wrapped-next` the wrapper of the block itself.
+@mixin typeset-after(
+  $previous,
+  $wrapped-previous,
+  $next: '*',
+  $wrapped-next: '*'
+) {
+  $before: ':is(#{$previous}, #{$wrapped-previous})';
+
+  &:where(#{$before} + #{$next}),
+  &:where(#{$before} + #{$wrapped-next} > .slate-blockWrapper > #{$next}) {
+    @content;
+  }
+}
+
 .typeset {
   --typeset-font-body: inherit;
   --typeset-font-heading: var(--font-heading);
@@ -86,7 +124,7 @@
        specialise it (34px before a heading, 12px after one, 40px after an
        image). Enumerating element types instead left the Plone blocks —
        images, TOC, callouts — at 0. */
-    &:where(.typeset > *) {
+    &:where(.typeset > *, .typeset > * > .slate-blockWrapper > *) {
       margin-block-start: var(--typeset-flow);
     }
 
@@ -100,10 +138,8 @@
       margin-block-start: var(--typeset-flow);
       padding-block: 0;
 
-      &:has(ul > li, ol > li) {
-        &::before {
-          margin-left: 30px;
-        }
+      &[data-list-style-type]::before {
+        margin-left: 30px;
       }
     }
 
@@ -111,11 +147,13 @@
        `--typeset-size` changes. The reference puts 34px above a heading and
        12px below it (the rule after the scale). */
     &:where(h1, h2, h3, h4, h5, h6) {
+      --typeset-heading-space: 34px;
+
       color: var(--typeset-foreground);
       font-family: var(--typeset-font-heading);
       font-weight: 700;
       margin-block-end: 0;
-      margin-block-start: 34px;
+      margin-block-start: var(--typeset-heading-space);
     }
     /* 36/42 */
     &:where(h1) {
@@ -155,13 +193,19 @@
     /* Headings own the space below them: 12px in the reference, tighter than
        the 16px between body blocks. Set on the following element rather than
        as the heading's `margin-block-end` so it doesn't collapse against it. */
-    &:where(:is(h1, h2, h3, h4, h5, h6):not(.documentFirstHeading) + *) {
-      margin-block-start: 20px;
+    @include typeset-after(
+      ':is(h1, h2, h3, h4, h5, h6):not(.documentFirstHeading)',
+      $wrapped-headings
+    ) {
+      --typeset-heading-space: 20px;
+
+      margin-block-start: var(--typeset-heading-space);
     }
 
-    &:where(h1 + h2),
-    &:where(h1 + h3) {
-      margin-block-start: 60px;
+    @include typeset-after('h1', $wrapped-h1, ':is(h2, h3)') {
+      --typeset-heading-space: 60px;
+
+      margin-block-start: var(--typeset-heading-space);
     }
     &:where(:is(h1, h2, h3, h4) :is(code)) {
       font-size: 0.9em;
@@ -273,7 +317,12 @@
        `li` margins never apply (every `li` is a first child) and neither do
        adjacent-list ones. A list opening after other content keeps the full
        flow margin. 9px, per the Intranet 3.0 reference. */
-    &:where(.slate-p:has(:is(ol, ul)) + .slate-p:has(:is(ol, ul))) {
+    @include typeset-after(
+      '.slate-p[data-list-style-type]',
+      $wrapped-list-paragraph,
+      '.slate-p[data-list-style-type]',
+      $wrapped-list-paragraph
+    ) {
       margin-block-start: 5px;
     }
     /* `font-size` for the same reason as links above. */
@@ -302,7 +351,11 @@
 
     /* Images get 40px below them rather than the usual 20px. Headings keep
        their own larger rhythm, so they are excluded. */
-    &:where(.block-plateimage + *:not(:is(h1, h2, h3, h4, h5, h6))) {
+    @include typeset-after(
+      '.block-plateimage',
+      "[data-wrapped-block-type='plateimage']",
+      ':not(h1, h2, h3, h4, h5, h6)'
+    ) {
       margin-block-start: 40px;
     }
 
@@ -559,7 +612,17 @@
     /* First child adds no space above. The rule at the end of this file is a
        single class, so it loses to these two-class rules; this repeats it at
        matching specificity, last so it wins the tie. */
-    &:where(:first-child) {
+    &:where(
+        :first-child:not(.slate-blockWrapper > *),
+        :first-child > .slate-blockWrapper > *
+      ) {
+      --typeset-heading-space: 0;
+
+      margin-block-start: 0;
+    }
+
+    /* The block in it has the margin. */
+    &:where([data-wrapped-block-type]) {
       margin-block-start: 0;
     }
 
@@ -617,16 +680,36 @@
     > .block:last-child
     .block-inner-container:not(
       :last-child > .slate-blockWrapper > .block *,
-      :not(.slate-blockWrapper) > .block *
+      :not(.slate-blockWrapper) > .block:last-child *
     ) {
     padding-bottom: 0 !important;
   }
 
+  /* Not `flow-root`, as in Plate: text wraps around an image in another one. So
+     the space above a block is outside of its wrapper, and the drag handle must
+     not add it to its position, which Plate sets inline. */
   .typeset .slate-blockWrapper {
     display: block;
   }
 
-  .typeset [contenteditable='false']:has(+ .slate-blockWrapper) {
+  .typeset .slate-blockToolbar > button {
+    top: 3px !important;
+  }
+
+  /* Semantic UI gives a heading its own margin when it's the last child of
+     something in a block, such as a column. A wrapped one always is. */
+  .typeset
+    :not(:last-child)
+    > .slate-blockWrapper
+    > :is(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: var(--typeset-heading-space);
+  }
+
+  /* The copy of a block that is shown while it is dragged: the element
+     before `.slate-blockWrapper`, which is the last one in the wrapper. */
+  .typeset
+    [data-wrapped-block-type]
+    > [contenteditable='false']:nth-last-child(2) {
     .block-inner-container {
       padding-bottom: 0 !important;
     }
