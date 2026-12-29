@@ -44,6 +44,16 @@ def portal(portal_class, users):
             )
             api.user.grant_roles(user=user, roles=user_info.get("roles", ()))
 
+    # The tests call the deserializer as a member. The REST service lets only
+    # users do that who may edit the page, and those may save its versions.
+    permission = "CMFEditions: Save new version"
+    roles = [
+        role["name"]
+        for role in portal_class.rolesOfPermission(permission)
+        if role["selected"]
+    ]
+    portal_class.manage_permission(permission, roles=[*roles, "Member"])
+
     yield portal_class
 
 

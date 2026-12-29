@@ -74,6 +74,15 @@ The script migrates `WikiPage` objects by default; `--portal-type` (repeatable) 
 It commits every `--batch-size` objects (default 250), except with `--dry-run`.
 From Python, call `kitconcept.plate.migration.migrate_somersault_blocks(obj)` or `kitconcept.plate.migration.migrate_site(portal)`.
 
+### Versions
+
+Wiki pages and workspaces keep versions: the profile sets the versioning policies `at_edit_autoversion` and `version_on_revert` for `WikiPage` and `Workspace`. The history of a page and the history diff of the frontend package need them.
+
+- Every save stores a version, and so does every inline comment: adding, replying, editing, resolving, and deleting one. Each version holds the whole page, so the database grows with every comment on a large page.
+- A page that exists before the upgrade gets its first version with its next change. The state before that change isn't kept.
+- The upgrade step to profile version `20261222001` sets the two policies for both types. It overwrites what a site has set for these types in the "Content Settings" control panel, so a site that switched versioning off for them must switch it off again after the upgrade.
+- Storing a version needs the permission `CMFEditions: Save new version`. The default roles with `kitconcept.plate: Discuss content` have it. A site that gives `kitconcept.plate: Discuss content` to another role, such as `Member`, must give that role `CMFEditions: Save new version` too, or commenting fails with `Unauthorized`.
+
 ### Other
 
 - an install profile depending on `plone.volto`, plus an uninstall profile
