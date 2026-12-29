@@ -13,6 +13,8 @@ type CreatePageOptions = {
   extra?: Record<string, unknown>[];
   /** Start the value with the title block (default). */
   withTitle?: boolean;
+  /** Other fields of the region, such as its `discussions`. */
+  region?: Record<string, unknown>;
 };
 
 /**
@@ -30,6 +32,7 @@ export async function createNativeBlocksPage(
     title = 'Native blocks',
     extra = [],
     withTitle = true,
+    region = {},
   }: CreatePageOptions = {},
 ) {
   const suffix = `${Date.now()}-${Math.round(Math.random() * 1_000_000)}`;
@@ -46,6 +49,7 @@ export async function createNativeBlocksPage(
       blocks: {
         ...((body.blocks as Record<string, unknown> | undefined) ?? {}),
         main: {
+          ...region,
           '@type': 'plate',
           value: [
             ...(withTitle

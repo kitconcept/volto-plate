@@ -76,6 +76,9 @@ async function computedStyles(page: Page, selector: string) {
       const computed = getComputedStyle(element);
       const values: Record<string, string> = {};
       for (const property of Array.from(computed)) {
+        // The layer registers these properties (`@property`), which gives
+        // every element of the page their initial value, without an effect.
+        if (property.startsWith('--block-table-')) continue;
         values[property] = computed.getPropertyValue(property);
       }
       styles[`${index} ${element.tagName} ${element.className}`] = values;

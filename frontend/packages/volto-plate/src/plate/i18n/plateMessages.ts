@@ -477,6 +477,54 @@ export default defineMessages({
     id: 'plate.grid.stackOnNarrow',
     defaultMessage: 'Stack the columns on narrow widths',
   },
+  'plate.richtextEditor.bold': {
+    id: 'plate.richtextEditor.bold',
+    defaultMessage: 'Bold (⌘+B)',
+  },
+  'plate.richtextEditor.bulletedList': {
+    id: 'plate.richtextEditor.bulletedList',
+    defaultMessage: 'Bulleted list',
+  },
+  'plate.richtextEditor.heading2': {
+    id: 'plate.richtextEditor.heading2',
+    defaultMessage: 'Heading 2',
+  },
+  'plate.richtextEditor.heading3': {
+    id: 'plate.richtextEditor.heading3',
+    defaultMessage: 'Heading 3',
+  },
+  'plate.richtextEditor.heading4': {
+    id: 'plate.richtextEditor.heading4',
+    defaultMessage: 'Heading 4',
+  },
+  'plate.richtextEditor.indent': {
+    id: 'plate.richtextEditor.indent',
+    defaultMessage: 'Indent',
+  },
+  'plate.richtextEditor.italic': {
+    id: 'plate.richtextEditor.italic',
+    defaultMessage: 'Italic (⌘+I)',
+  },
+  'plate.richtextEditor.link': {
+    id: 'plate.richtextEditor.link',
+    defaultMessage: 'Link',
+  },
+  'plate.richtextEditor.numberedList': {
+    id: 'plate.richtextEditor.numberedList',
+    defaultMessage: 'Numbered list',
+  },
+  'plate.richtextEditor.outdent': {
+    id: 'plate.richtextEditor.outdent',
+    defaultMessage: 'Outdent',
+  },
+  'plate.richtextEditor.redo': {
+    id: 'plate.richtextEditor.redo',
+    defaultMessage: 'Redo',
+  },
+  'plate.richtextEditor.undo': {
+    id: 'plate.richtextEditor.undo',
+    defaultMessage: 'Undo',
+  },
   'plate.slashMenu.groups.actions': {
     id: 'plate.slashMenu.groups.actions',
     defaultMessage: 'Actions',
@@ -576,6 +624,204 @@ export default defineMessages({
   'plate.slashMenu.noResults': {
     id: 'plate.slashMenu.noResults',
     defaultMessage: 'No results',
+  },
+  'plate.table.backgroundColor': {
+    id: 'plate.table.backgroundColor',
+    defaultMessage: 'Background color',
+  },
+  'plate.table.borders.bottom': {
+    id: 'plate.table.borders.bottom',
+    defaultMessage: 'Bottom Border',
+  },
+  'plate.table.borders.left': {
+    id: 'plate.table.borders.left',
+    defaultMessage: 'Left Border',
+  },
+  'plate.table.borders.none': {
+    id: 'plate.table.borders.none',
+    defaultMessage: 'No Border',
+  },
+  'plate.table.borders.outside': {
+    id: 'plate.table.borders.outside',
+    defaultMessage: 'Outside Borders',
+  },
+  'plate.table.borders.right': {
+    id: 'plate.table.borders.right',
+    defaultMessage: 'Right Border',
+  },
+  'plate.table.borders.top': {
+    id: 'plate.table.borders.top',
+    defaultMessage: 'Top Border',
+  },
+  'plate.table.calculation': {
+    id: 'plate.table.calculation',
+    defaultMessage: 'Calculation',
+  },
+  'plate.table.calculations.average': {
+    id: 'plate.table.calculations.average',
+    defaultMessage: 'Average',
+  },
+  'plate.table.calculations.count': {
+    id: 'plate.table.calculations.count',
+    defaultMessage: 'Count',
+  },
+  'plate.table.calculations.max': {
+    id: 'plate.table.calculations.max',
+    defaultMessage: 'Maximum',
+  },
+  'plate.table.calculations.min': {
+    id: 'plate.table.calculations.min',
+    defaultMessage: 'Minimum',
+  },
+  'plate.table.calculations.none': {
+    id: 'plate.table.calculations.none',
+    defaultMessage: 'None',
+  },
+  'plate.table.calculations.sum': {
+    id: 'plate.table.calculations.sum',
+    defaultMessage: 'Sum',
+  },
+  'plate.table.cellBorders': {
+    id: 'plate.table.cellBorders',
+    defaultMessage: 'Cell borders',
+  },
+  'plate.table.centerTable': {
+    id: 'plate.table.centerTable',
+    defaultMessage: 'Center table',
+  },
+  'plate.table.clearColor': {
+    id: 'plate.table.clearColor',
+    defaultMessage: 'Clear',
+  },
+  'plate.table.clearFilter': {
+    id: 'plate.table.clearFilter',
+    defaultMessage: 'Clear filter',
+  },
+  'plate.table.colors': { id: 'plate.table.colors', defaultMessage: 'Colors' },
+  'plate.table.deleteColumn': {
+    id: 'plate.table.deleteColumn',
+    defaultMessage: 'Delete column',
+  },
+  'plate.table.deleteRow': {
+    id: 'plate.table.deleteRow',
+    defaultMessage: 'Delete row',
+  },
+  'plate.table.deleteTable': {
+    id: 'plate.table.deleteTable',
+    defaultMessage: 'Delete table',
+  },
+  'plate.table.dragColumn': {
+    id: 'plate.table.dragColumn',
+    defaultMessage: 'Drag to move the column',
+  },
+  'plate.table.dragRow': {
+    id: 'plate.table.dragRow',
+    defaultMessage: 'Drag to move the row',
+  },
+  'plate.table.filterRows': {
+    id: 'plate.table.filterRows',
+    defaultMessage: 'Filter rows…',
+  },
+  'plate.table.filterTable': {
+    id: 'plate.table.filterTable',
+    defaultMessage: 'Filter table',
+  },
+  'plate.table.footerRow': {
+    id: 'plate.table.footerRow',
+    defaultMessage: 'Footer row',
+  },
+  'plate.table.headerRow': {
+    id: 'plate.table.headerRow',
+    defaultMessage: 'Header row',
+  },
+  'plate.table.insertColumnAfter': {
+    id: 'plate.table.insertColumnAfter',
+    defaultMessage: 'Insert column after',
+  },
+  'plate.table.insertColumnBefore': {
+    id: 'plate.table.insertColumnBefore',
+    defaultMessage: 'Insert column before',
+  },
+  'plate.table.insertRowAfter': {
+    id: 'plate.table.insertRowAfter',
+    defaultMessage: 'Insert row after',
+  },
+  'plate.table.insertRowBefore': {
+    id: 'plate.table.insertRowBefore',
+    defaultMessage: 'Insert row before',
+  },
+  'plate.table.mergeCells': {
+    id: 'plate.table.mergeCells',
+    defaultMessage: 'Merge cells',
+  },
+  'plate.table.moveColumnLeft': {
+    id: 'plate.table.moveColumnLeft',
+    defaultMessage: 'Move column left',
+  },
+  'plate.table.moveColumnRight': {
+    id: 'plate.table.moveColumnRight',
+    defaultMessage: 'Move column right',
+  },
+  'plate.table.moveRowDown': {
+    id: 'plate.table.moveRowDown',
+    defaultMessage: 'Move row down',
+  },
+  'plate.table.moveRowUp': {
+    id: 'plate.table.moveRowUp',
+    defaultMessage: 'Move row up',
+  },
+  'plate.table.resizeColumn': {
+    id: 'plate.table.resizeColumn',
+    defaultMessage: 'Resize column',
+  },
+  'plate.table.resizeLastColumn': {
+    id: 'plate.table.resizeLastColumn',
+    defaultMessage: 'Resize the last column',
+  },
+  'plate.table.resizeTable': {
+    id: 'plate.table.resizeTable',
+    defaultMessage: 'Resize table',
+  },
+  'plate.table.rowCount': {
+    id: 'plate.table.rowCount',
+    defaultMessage: '{shown} of {total} rows',
+  },
+  'plate.table.skippedCells': {
+    id: 'plate.table.skippedCells',
+    defaultMessage: '{count} skipped',
+  },
+  'plate.table.sortBy': {
+    id: 'plate.table.sortBy',
+    defaultMessage: 'Sort by {column}',
+  },
+  'plate.table.splitCell': {
+    id: 'plate.table.splitCell',
+    defaultMessage: 'Split cell',
+  },
+  'plate.table.tableWidth': {
+    id: 'plate.table.tableWidth',
+    defaultMessage: 'Table {width}',
+  },
+  'plate.table.width': { id: 'plate.table.width', defaultMessage: 'Width' },
+  'plate.table.widthNested': {
+    id: 'plate.table.widthNested',
+    defaultMessage: 'The table takes the width of the surrounding block',
+  },
+  'plate.table.widths.default': {
+    id: 'plate.table.widths.default',
+    defaultMessage: 'Text width',
+  },
+  'plate.table.widths.full': {
+    id: 'plate.table.widths.full',
+    defaultMessage: 'Full width',
+  },
+  'plate.table.widths.layout': {
+    id: 'plate.table.widths.layout',
+    defaultMessage: 'Wide',
+  },
+  'plate.table.widths.medium': {
+    id: 'plate.table.widths.medium',
+    defaultMessage: 'Medium',
   },
   'plate.undo': { id: 'plate.undo', defaultMessage: 'Undo' },
   'plate.undone': { id: 'plate.undone', defaultMessage: 'Undone' },

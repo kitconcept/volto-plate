@@ -1,0 +1,150 @@
+// Tables of wiki pages: a Confluence-style grid, light grey lines, a grey bold
+// header and footer row, compact padding and a subtle row hover.
+//
+// The widths, the controls and the print rules come from @plone/plate's
+// content styles, which are in the `plone-content` layer. Every unlayered rule
+// of Volto wins over them, so this file sets the look (mostly the
+// `--block-table-*` properties) and repeats what Volto's styles and
+// `typeset.scss` would override.
+//
+// typeset's table rules live under `.contenttype-wikipage .typeset *:not(…)`
+// (0,2,0). The `:is()` prefix lifts these rules to (0,2,1) on every page, so
+// they apply to the editor and the view.
+:is(.contenttype-workspace, .contenttype-wikipage, body) .typeset {
+  --block-table-border-color: #dfe1e6;
+  --block-table-header-background: #f4f5f7;
+  --block-table-footer-background: #f4f5f7;
+  --block-table-hover-background: #f8f9fa;
+
+  // Calculated footer cells in the editor: light blue for a result, typing
+  // into it is undone; light red for a calculation without a result.
+  --block-table-calc-background: #e3eefb;
+  --block-table-calc-empty-background: #fbe9e9;
+  --block-table-handle-color: #c1c7d0;
+  --block-table-handle-active-color: #007eb1;
+  --block-table-label-background: #252525;
+  --block-table-label-color: #fff;
+  --block-table-control-color: var(--typeset-muted, #878f93);
+  --block-table-control-active-color: var(--typeset-foreground, #252525);
+  --block-table-control-hover-background: rgb(0 0 0 / 6%);
+  --block-table-focus-color: #007eb1;
+
+  // Not `table-layout`: the print rules of @plone/plate change it.
+  table {
+    width: 100%;
+    max-width: none;
+    border: 0;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 1em;
+    line-height: 1.5;
+  }
+
+  // The cells draw their borders with a `::before` that spans the cell box.
+  // typeset's cell padding and borders would push it out of the box.
+  td,
+  th {
+    position: relative;
+    padding: 0;
+    border: 0;
+    text-align: start;
+    vertical-align: top;
+
+    // typeset breaks long words anywhere. In narrow columns that splits
+    // ordinary words, so hyphenate first.
+    > .block-table__cell-content {
+      padding: 0.4em 0.65em;
+      hyphens: auto;
+    }
+
+    // Volto Light Theme pads the last block of a container with 80px
+    // `!important`, which made every row about 120px tall.
+    .block .block-inner-container {
+      padding-bottom: 0 !important;
+    }
+  }
+
+  th,
+  .block-table__footer > td {
+    font-weight: 600;
+  }
+
+  // Room for the sort button, which the cell padding above would take.
+  .block-table__sortable > .block-table__cell-content {
+    padding-right: 2rem;
+  }
+
+  // The filter field of the view: typeset resets its margin, and Volto sets
+  // the font of every input.
+  .block-table__filter {
+    margin-bottom: 0.5rem;
+  }
+
+  // The colors of the fields of @plone/components.
+  .block-table__filter-input {
+    background-color: var(--field-background);
+    color: var(--field-text-color);
+    font: inherit;
+  }
+}
+
+// Volto centres every `.block-inner-container`. Put the frame of a top-level
+// table back where @plone/plate computes it. The frame is the block's inner
+// container or, when the table has a discussion, the element of the
+// discussion around it.
+.typeset .block-table--top-level {
+  > .block-inner-container,
+  > .block-discussion-slot {
+    --block-width: var(--block-table-frame-width);
+
+    margin-right: 0;
+    margin-left: var(--block-table-frame-start);
+  }
+
+  > :not(.block-inner-container) .block-inner-container:not(table *) {
+    --block-width: 100%;
+  }
+}
+
+// The blocks in a cell fill the cell.
+.typeset .block-table :is(td, th) .block .block-inner-container {
+  --block-width: 100%;
+}
+
+// volto-slate scrolls `.block.slate-table .block-inner-container`, for its own
+// table block. Plate's table carries the same classes and scrolls inside the
+// inner container: the rule would clip the row grips left of the table.
+.typeset .block.slate-table .block-inner-container {
+  overflow: visible;
+}
+
+// Cell toolbar: a pressed toggle, such as "Header row", in the link blue.
+// Plate gives it the grey of a hovered button, so a click showed no effect
+// while the pointer was still on it.
+.block-table__toolbar button[role='radio'][aria-checked='true'] {
+  background-color: rgb(0 126 177 / 15%);
+  color: #00597d;
+
+  &:hover {
+    background-color: rgb(0 126 177 / 24%);
+  }
+}
+
+svg.block-table__delete-icon {
+  color: #b42318;
+}
+
+// CSV table block: the table is the only block of a nested renderer. The wiki
+// page around it has the spacing, so drop the theme's padding of a last block.
+.csv-table > .slate-editor > .block:last-child > .block-inner-container {
+  padding-bottom: 0 !important;
+}
+
+// The hint or error shown while there is no table.
+.csv-table-message {
+  padding: 0.75em 1em;
+  border: 1px dashed var(--block-table-border-color, #dfe1e6);
+  border-radius: 4px;
+  color: var(--typeset-muted, #878f93);
+}

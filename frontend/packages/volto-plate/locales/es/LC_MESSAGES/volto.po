@@ -18,9 +18,30 @@ msgstr ""
 "X-Is-Fallback-For: es-ar es-bo es-cl es-co es-cr es-do es-ec es-es es-sv es-gt es-hn es-mx es-ni es-pa es-py es-pe es-pr es-us es-uy es-ve\n"
 "X-Generator: Poedit 2.2.1\n"
 
+#. Default: "A CSV file of this site. Pick it with the browse button or paste its address."
+#: components/Blocks/CsvTable/schema
+msgid "A CSV file of this site. Pick it with the browse button or paste its address."
+msgstr ""
+
 #. Default: "Accept all"
 #: index
 msgid "Accept all"
+msgstr ""
+
+#. Default: "CSV file"
+#: components/Blocks/CsvTable/schema
+msgid "CSV file"
+msgstr ""
+
+#. Default: "CSV table"
+#: components/Blocks/CsvTable/schema
+#: plate/wiki/slash-menu
+msgid "CSV table"
+msgstr ""
+
+#. Default: "Choose a CSV file in the sidebar."
+#: components/Blocks/CsvTable/CsvTable
+msgid "Choose a CSV file in the sidebar."
 msgstr ""
 
 #. Default: "Diagram"
@@ -43,6 +64,16 @@ msgstr ""
 msgid "Insert date"
 msgstr ""
 
+#. Default: "Insert table"
+#: plate/wiki/floating-toolbar-buttons
+msgid "Insert table"
+msgstr ""
+
+#. Default: "Loading the CSV file…"
+#: components/Blocks/CsvTable/CsvTable
+msgid "Loading the CSV file…"
+msgstr ""
+
 #. Default: "Locked since {date}."
 #: index
 msgid "Locked since {date}."
@@ -51,6 +82,11 @@ msgstr ""
 #. Default: "Next week"
 #: plate/plugins/date-picker-panel
 msgid "Next week"
+msgstr ""
+
+#. Default: "Only CSV files of this site can be shown."
+#: components/Blocks/CsvTable/CsvTable
+msgid "Only CSV files of this site can be shown."
 msgstr ""
 
 #. Default: "Reject all"
@@ -76,6 +112,31 @@ msgstr ""
 #. Default: "Resolved by {name}"
 #: index
 msgid "Resolved by {name}"
+msgstr ""
+
+#. Default: "The CSV file could not be loaded."
+#: components/Blocks/CsvTable/CsvTable
+msgid "The CSV file could not be loaded."
+msgstr ""
+
+#. Default: "The CSV file holds no rows."
+#: components/Blocks/CsvTable/CsvTable
+msgid "The CSV file holds no rows."
+msgstr ""
+
+#. Default: "The editor can't open yet: the texts for the language of this page ({language}) could not be loaded. Trying again…"
+#: components/PlateEditorForm/PlateEditorForm
+msgid "The editor can't open yet: the texts for the language of this page ({language}) could not be loaded. Trying again…"
+msgstr ""
+
+#. Default: "The editor can't open: the texts for the language of this page ({language}) could not be loaded. Reload the page to try again."
+#: components/PlateEditorForm/PlateEditorForm
+msgid "The editor can't open: the texts for the language of this page ({language}) could not be loaded. Reload the page to try again."
+msgstr ""
+
+#. Default: "The file is not a CSV file."
+#: components/Blocks/CsvTable/CsvTable
+msgid "The file is not a CSV file."
 msgstr ""
 
 #. Default: "This page is being edited"
@@ -728,6 +789,66 @@ msgstr ""
 msgid "plate.grid.stackOnNarrow"
 msgstr ""
 
+#. Default: "Bold (⌘+B)"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.bold"
+msgstr ""
+
+#. Default: "Bulleted list"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.bulletedList"
+msgstr ""
+
+#. Default: "Heading 2"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.heading2"
+msgstr ""
+
+#. Default: "Heading 3"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.heading3"
+msgstr ""
+
+#. Default: "Heading 4"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.heading4"
+msgstr ""
+
+#. Default: "Indent"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.indent"
+msgstr ""
+
+#. Default: "Italic (⌘+I)"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.italic"
+msgstr ""
+
+#. Default: "Link"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.link"
+msgstr ""
+
+#. Default: "Numbered list"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.numberedList"
+msgstr ""
+
+#. Default: "Outdent"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.outdent"
+msgstr ""
+
+#. Default: "Redo"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.redo"
+msgstr ""
+
+#. Default: "Undo"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.undo"
+msgstr ""
+
 #. Default: "Actions"
 #: plate/i18n/plateMessages
 msgid "plate.slashMenu.groups.actions"
@@ -851,6 +972,261 @@ msgstr ""
 #. Default: "No results"
 #: plate/i18n/plateMessages
 msgid "plate.slashMenu.noResults"
+msgstr ""
+
+#. Default: "Background color"
+#: plate/i18n/plateMessages
+msgid "plate.table.backgroundColor"
+msgstr ""
+
+#. Default: "Bottom Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.bottom"
+msgstr ""
+
+#. Default: "Left Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.left"
+msgstr ""
+
+#. Default: "No Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.none"
+msgstr ""
+
+#. Default: "Outside Borders"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.outside"
+msgstr ""
+
+#. Default: "Right Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.right"
+msgstr ""
+
+#. Default: "Top Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.top"
+msgstr ""
+
+#. Default: "Calculation"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculation"
+msgstr ""
+
+#. Default: "Average"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.average"
+msgstr ""
+
+#. Default: "Count"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.count"
+msgstr ""
+
+#. Default: "Maximum"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.max"
+msgstr ""
+
+#. Default: "Minimum"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.min"
+msgstr ""
+
+#. Default: "None"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.none"
+msgstr ""
+
+#. Default: "Sum"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.sum"
+msgstr ""
+
+#. Default: "Cell borders"
+#: plate/i18n/plateMessages
+msgid "plate.table.cellBorders"
+msgstr ""
+
+#. Default: "Center table"
+#: plate/i18n/plateMessages
+msgid "plate.table.centerTable"
+msgstr ""
+
+#. Default: "Clear"
+#: plate/i18n/plateMessages
+msgid "plate.table.clearColor"
+msgstr ""
+
+#. Default: "Clear filter"
+#: plate/i18n/plateMessages
+msgid "plate.table.clearFilter"
+msgstr ""
+
+#. Default: "Colors"
+#: plate/i18n/plateMessages
+msgid "plate.table.colors"
+msgstr ""
+
+#. Default: "Delete column"
+#: plate/i18n/plateMessages
+msgid "plate.table.deleteColumn"
+msgstr ""
+
+#. Default: "Delete row"
+#: plate/i18n/plateMessages
+msgid "plate.table.deleteRow"
+msgstr ""
+
+#. Default: "Delete table"
+#: plate/i18n/plateMessages
+msgid "plate.table.deleteTable"
+msgstr ""
+
+#. Default: "Drag to move the column"
+#: plate/i18n/plateMessages
+msgid "plate.table.dragColumn"
+msgstr ""
+
+#. Default: "Drag to move the row"
+#: plate/i18n/plateMessages
+msgid "plate.table.dragRow"
+msgstr ""
+
+#. Default: "Filter rows…"
+#: plate/i18n/plateMessages
+msgid "plate.table.filterRows"
+msgstr ""
+
+#. Default: "Filter table"
+#: plate/i18n/plateMessages
+msgid "plate.table.filterTable"
+msgstr ""
+
+#. Default: "Footer row"
+#: plate/i18n/plateMessages
+msgid "plate.table.footerRow"
+msgstr ""
+
+#. Default: "Header row"
+#: plate/i18n/plateMessages
+msgid "plate.table.headerRow"
+msgstr ""
+
+#. Default: "Insert column after"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertColumnAfter"
+msgstr ""
+
+#. Default: "Insert column before"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertColumnBefore"
+msgstr ""
+
+#. Default: "Insert row after"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertRowAfter"
+msgstr ""
+
+#. Default: "Insert row before"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertRowBefore"
+msgstr ""
+
+#. Default: "Merge cells"
+#: plate/i18n/plateMessages
+msgid "plate.table.mergeCells"
+msgstr ""
+
+#. Default: "Move column left"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveColumnLeft"
+msgstr ""
+
+#. Default: "Move column right"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveColumnRight"
+msgstr ""
+
+#. Default: "Move row down"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveRowDown"
+msgstr ""
+
+#. Default: "Move row up"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveRowUp"
+msgstr ""
+
+#. Default: "Resize column"
+#: plate/i18n/plateMessages
+msgid "plate.table.resizeColumn"
+msgstr ""
+
+#. Default: "Resize the last column"
+#: plate/i18n/plateMessages
+msgid "plate.table.resizeLastColumn"
+msgstr ""
+
+#. Default: "Resize table"
+#: plate/i18n/plateMessages
+msgid "plate.table.resizeTable"
+msgstr ""
+
+#. Default: "{shown} of {total} rows"
+#: plate/i18n/plateMessages
+msgid "plate.table.rowCount"
+msgstr ""
+
+#. Default: "{count} skipped"
+#: plate/i18n/plateMessages
+msgid "plate.table.skippedCells"
+msgstr ""
+
+#. Default: "Sort by {column}"
+#: plate/i18n/plateMessages
+msgid "plate.table.sortBy"
+msgstr ""
+
+#. Default: "Split cell"
+#: plate/i18n/plateMessages
+msgid "plate.table.splitCell"
+msgstr ""
+
+#. Default: "Table {width}"
+#: plate/i18n/plateMessages
+msgid "plate.table.tableWidth"
+msgstr ""
+
+#. Default: "Width"
+#: plate/i18n/plateMessages
+msgid "plate.table.width"
+msgstr ""
+
+#. Default: "The table takes the width of the surrounding block"
+#: plate/i18n/plateMessages
+msgid "plate.table.widthNested"
+msgstr ""
+
+#. Default: "Text width"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.default"
+msgstr ""
+
+#. Default: "Full width"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.full"
+msgstr ""
+
+#. Default: "Wide"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.layout"
+msgstr ""
+
+#. Default: "Medium"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.medium"
 msgstr ""
 
 #. Default: "Undo"

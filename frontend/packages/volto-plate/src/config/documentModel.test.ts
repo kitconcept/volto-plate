@@ -11,6 +11,20 @@ vi.mock('../components/Blocks/Image/View', () => ({
   default: vi.fn(),
 }));
 
+vi.mock('../components/Blocks/CsvTable/Edit', () => ({
+  default: vi.fn(),
+}));
+
+vi.mock('../components/Blocks/CsvTable/View', () => ({
+  default: vi.fn(),
+}));
+
+vi.mock('../components/Blocks/CsvTable/schema', () => ({
+  CsvTableSchema: vi.fn(),
+}));
+
+vi.mock('@plone/volto/icons/table.svg', () => ({ default: {} }));
+
 function setup() {
   const utilities: Record<string, Record<string, { method: () => any }>> = {};
   const config = {
@@ -63,9 +77,9 @@ describe('config/documentModel', () => {
     expect(elements).not.toContain('toggle');
   });
 
-  it('holds the plateimage block', () => {
+  it('holds the plateimage and the csvtable block', () => {
     const { documentModel } = setup();
 
-    expect(documentModel().blocks()).toEqual(['plateimage']);
+    expect(documentModel().blocks()).toEqual(['plateimage', 'csvtable']);
   });
 });

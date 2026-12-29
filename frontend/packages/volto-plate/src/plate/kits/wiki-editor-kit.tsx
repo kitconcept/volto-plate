@@ -35,6 +35,7 @@ import { VoltoFloatingToolbarKit } from '../plugins/volto-floating-toolbar-kit';
 import { VoltoClipboardImagePastePlugin } from '../plugins/volto-clipboard-image-paste';
 import { VoltoHtmlImagePastePlugin } from '../plugins/volto-html-image-paste';
 import { VoltoImageDropPlugin } from '../plugins/volto-image-drop';
+import { withCodeEditorPaste } from '../plugins/paste-from-code-editor';
 import { VoltoPasteFormattingPlugin } from '../plugins/volto-paste-formatting';
 import { VoltoPastePlainTextPlugin } from '../plugins/volto-paste-plain-text';
 import { VoltoPasteTitlePlugin } from '../plugins/volto-paste-title';
@@ -42,6 +43,7 @@ import { VoltoLinkKit } from '../plugins/volto-link-kit';
 import { VoltoMentionKit } from '../plugins/volto-mention-kit';
 import { voltoCommentPlugin } from '../plugins/comment-resolution';
 import { SidebarPlugin } from '../plugins/volto-sidebar';
+import { WikiCsvPastePlugin } from '../plugins/wiki-csv-paste';
 import { DateKit } from '../plugins/date-kit';
 import { slashMenu } from '../wiki/slash-menu';
 import { WikiSlashInputElement } from '../wiki/date-slash-input';
@@ -109,7 +111,9 @@ export const WikiEditorKit = [
 
   // Parsers
   ...DocxKit,
-  ...MarkdownKit,
+  ...withCodeEditorPaste(MarkdownKit),
+  // After the Markdown parser: Plate tries the parsers of later plugins first.
+  WikiCsvPastePlugin,
   VoltoPasteFormattingPlugin,
   VoltoPastePlainTextPlugin,
   VoltoPasteTitlePlugin,

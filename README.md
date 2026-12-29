@@ -138,6 +138,23 @@ Update the `pyproject.toml` and `package.json` on your project to use the latest
 - mentions, comments, discussions, and suggestions
 - Markdown and DOCX parsing support
 
+### Content language of tables
+
+What a table calculation reads and writes, the note about skipped cells, and the sorting of a table in the view follow the content language: the language of the page, or the default language of the site for a page without one. They never follow the language of the interface, so a German page reads `1.200,50` and writes "1 übersprungen" also for an editor with an English interface.
+
+- Every editor and renderer the package creates gets the content language: the page editor, the page view, and the CSV table block.
+- When the content language is not the language of the interface, the package loads the texts of that language, the one file Volto loads when a visitor switches to it: for a language with a region (`de-at`) the file of the region when the site has one, else the file of the language (`de`). The numbers follow the notation of the full tag.
+- The one text the editor writes in the content language is the note of a table calculation ("1 skipped"). A page that has a table that calculates when it is opened waits for the texts, so no stored note is rewritten in another language; while they can't be loaded, the editor says so, and after three tries it says to reload the page. Every other page opens at once. A calculation made there before the texts arrive has its note in the language of the interface until the table is calculated again.
+- After a change of the Language field the editor keeps the language before until the new texts are there, so the numbers and the note of a calculation are never in two languages.
+- A text is taken from the file of the region where it has one, else from the file of the language, else from the interface.
+- The view loads them only for a page with a table that calculates, and doesn't wait for them.
+- A new translation is edited in the language it is created in.
+- Volto often shows the interface in the language of a page that has one: the server does when the language, or its base language, is one of `supportedLanguages`, and a navigation in the browser does, a moment later, when the tag is one of them exactly. In every other case, and for every page without a language, the interface and the content language can differ.
+
+### Styles and the block configuration
+
+`theme/typeset.scss` spaces list items by their `data-list-style-type` attribute, in the editor and in the view. `@plone/plate` sets it, like `data-block-type`, only for a block type with an entry in `config.blocks.plateBlocksConfig`. The package registers every native block type of the wiki editor (`src/config/blocks.ts`); a host that removes the entry of `p` loses the space between list items.
+
 ### Backend integration
 
 - backend serializers and deserializers for persisted Plate discussions

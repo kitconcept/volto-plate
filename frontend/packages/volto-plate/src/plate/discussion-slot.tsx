@@ -54,11 +54,12 @@ export function DiscussionSlot({ children }: React.PropsWithChildren) {
 
   // Nested inner containers, like the ones of table cells, are left alone.
   // The block element spans the whole editor, so the discussion keeps to the
-  // block width to show its trigger next to the content.
+  // block width to show its trigger next to the content. The class is for
+  // the styles of a block that place this element, like those of a table.
   return (
     <DiscussionSlotContext.Provider value={null}>
       <div
-        className="mx-auto w-full"
+        className="block-discussion-slot mx-auto w-full"
         style={{ maxWidth: 'var(--block-width)' }}
       >
         {wrap(children)}

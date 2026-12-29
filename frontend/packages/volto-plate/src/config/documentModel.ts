@@ -24,7 +24,7 @@ export default function install(config: ConfigType) {
       // `toggle`, which it leaves out, isn't offered.
       elements: () => Object.keys(config.blocks.plateBlocksConfig ?? {}),
       // The Plone blocks a Plate document can hold, as `ploneBlock` nodes.
-      blocks: () => ['plateimage'],
+      blocks: () => ['plateimage', 'csvtable'],
     }),
   });
 
