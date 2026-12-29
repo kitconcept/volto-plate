@@ -3,11 +3,13 @@ import {
   Code2Icon,
   ItalicIcon,
   StrikethroughIcon,
+  TableIcon,
   // UnderlineIcon,
   // WandSparklesIcon,
 } from 'lucide-react';
 import { KEYS } from 'platejs';
-import { useEditorReadOnly } from 'platejs/react';
+import { useEditorReadOnly, useEditorRef } from 'platejs/react';
+import { defineMessages, useIntl } from 'react-intl';
 
 // import { AIToolbarButton } from '@plone/plate/components/ui/ai-toolbar-button';
 import { CommentToolbarButton } from '@plone/plate/components/ui/comment-toolbar-button';
@@ -16,7 +18,10 @@ import { MarkToolbarButton } from '@plone/plate/components/ui/mark-toolbar-butto
 import { MoreToolbarButton } from '@plone/plate/components/ui/more-toolbar-button';
 import { BlockWidthToolbarButton } from '@plone/plate/components/ui/block-width-toolbar-button';
 import { SuggestionToolbarButton } from '@plone/plate/components/ui/suggestion-toolbar-button';
-import { ToolbarGroup } from '@plone/plate/components/ui/toolbar';
+import {
+  ToolbarButton,
+  ToolbarGroup,
+} from '@plone/plate/components/ui/toolbar';
 import { TurnIntoToolbarButton } from '@plone/plate/components/ui/turn-into-toolbar-button';
 import {
   BulletedListToolbarButton,
@@ -24,6 +29,32 @@ import {
   TodoListToolbarButton,
 } from '@plone/plate/components/ui/list-toolbar-button';
 import { ClearFormattingToolbarButton } from './clear-formatting-toolbar-button';
+import { insertWikiTable } from './insert-wiki-table';
+
+const messages = defineMessages({
+  insertTable: {
+    id: 'Insert table',
+    defaultMessage: 'Insert table',
+  },
+});
+
+function InsertTableToolbarButton() {
+  const editor = useEditorRef();
+  const intl = useIntl();
+
+  return (
+    <ToolbarButton
+      tooltip={intl.formatMessage(messages.insertTable)}
+      onClick={() => {
+        insertWikiTable(editor);
+        editor.tf.focus();
+      }}
+      onMouseDown={(e) => e.preventDefault()}
+    >
+      <TableIcon />
+    </ToolbarButton>
+  );
+}
 
 export function FloatingToolbarButtons() {
   const readOnly = useEditorReadOnly();
@@ -78,6 +109,7 @@ export function FloatingToolbarButtons() {
             <BulletedListToolbarButton />
             <TodoListToolbarButton />
             <BlockWidthToolbarButton />
+            <InsertTableToolbarButton />
           </ToolbarGroup>
         </>
       )}

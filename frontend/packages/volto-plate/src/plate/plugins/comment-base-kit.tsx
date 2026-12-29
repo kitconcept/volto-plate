@@ -36,6 +36,7 @@ import {
   CommentCreateForm,
 } from '@plone/plate/components/ui/comment';
 import { usePlatePlugins } from '@plone/plate/components/editor/plate-plugins-context';
+import { getElementPath } from '@plone/plate/components/editor/plugins/element-path';
 import { commentPlugin } from '@plone/plate/components/editor/plugins/comment-kit';
 import type { TDiscussion } from '@plone/plate/components/editor/plugins/discussion-kit';
 import {
@@ -55,8 +56,11 @@ import { discussionSlotRender } from '../discussion-slot';
 import { useInlineComments } from '../context/InlineCommentsProvider';
 
 const ReadOnlyBlockDiscussion: RenderNodeWrapper<AnyPluginConfig> = (props) => {
+  // The renderer gives every element its path, which is taken when the
+  // document has this element there. A lookup for every element of the page
+  // is too slow: without a DOM it searches the whole document.
   const { editor, element } = props;
-  const blockPath = editor.api.findPath(element);
+  const blockPath = getElementPath(editor, element, props.path);
 
   if (!blockPath || blockPath.length > 1) return;
 

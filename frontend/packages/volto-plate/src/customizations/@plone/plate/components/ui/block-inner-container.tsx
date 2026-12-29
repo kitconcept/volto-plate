@@ -2,8 +2,8 @@
  * OVERRIDE block-inner-container.tsx
  * REASON: Tables and code blocks render the comment/suggestion discussion
  *   around their inner container instead of inside `<tbody>` / `<code>`.
- * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.36/packages/plate/components/ui/block-inner-container.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.36
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.37/packages/plate/components/ui/block-inner-container.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.37
  * DATE: 2026-10-16
  * DEVELOPER: @Tishasoumya-02
  * CHANGELOG:

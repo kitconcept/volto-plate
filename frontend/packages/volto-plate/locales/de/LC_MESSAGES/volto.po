@@ -11,15 +11,31 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "A CSV file of this site. Pick it with the browse button or paste its address."
+#: components/Blocks/CsvTable/schema
+msgid "A CSV file of this site. Pick it with the browse button or paste its address."
+msgstr "Eine CSV-Datei dieser Website. Mit der Durchsuchen-Schaltfläche auswählen oder die Adresse einfügen."
+
 #. Default: "Accept all"
 #: index
 msgid "Accept all"
 msgstr "Alle annehmen"
 
-#. Default: "Close"
-#: customizations/@plone/plate/components/ui/block-discussion
-msgid "Close"
-msgstr "Schließen"
+#. Default: "CSV file"
+#: components/Blocks/CsvTable/schema
+msgid "CSV file"
+msgstr "CSV-Datei"
+
+#. Default: "CSV table"
+#: components/Blocks/CsvTable/schema
+#: plate/wiki/slash-menu
+msgid "CSV table"
+msgstr "CSV-Tabelle"
+
+#. Default: "Choose a CSV file in the sidebar."
+#: components/Blocks/CsvTable/CsvTable
+msgid "Choose a CSV file in the sidebar."
+msgstr "Wählen Sie eine CSV-Datei in der Seitenleiste."
 
 #. Default: "Diagram"
 #: plate/wiki/slash-menu
@@ -31,15 +47,40 @@ msgstr "Diagramm"
 msgid "Image"
 msgstr "Bild"
 
+#. Default: "Inline comments are unavailable while this page is being edited. Wait until the editor finishes, or ask a site administrator to remove the lock."
+#: index
+msgid "Inline comments are unavailable while this page is being edited. Wait until the editor finishes, or ask a site administrator to remove the lock."
+msgstr ""
+
 #. Default: "Insert date"
 #: plate/plugins/date-picker-panel
 msgid "Insert date"
 msgstr "Datum einfügen"
 
+#. Default: "Insert table"
+#: plate/wiki/floating-toolbar-buttons
+msgid "Insert table"
+msgstr "Tabelle einfügen"
+
+#. Default: "Loading the CSV file…"
+#: components/Blocks/CsvTable/CsvTable
+msgid "Loading the CSV file…"
+msgstr "CSV-Datei wird geladen …"
+
+#. Default: "Locked since {date}."
+#: index
+msgid "Locked since {date}."
+msgstr ""
+
 #. Default: "Next week"
 #: plate/plugins/date-picker-panel
 msgid "Next week"
 msgstr "Nächste Woche"
+
+#. Default: "Only CSV files of this site can be shown."
+#: components/Blocks/CsvTable/CsvTable
+msgid "Only CSV files of this site can be shown."
+msgstr "Es können nur CSV-Dateien dieser Website angezeigt werden."
 
 #. Default: "Reject all"
 #: index
@@ -65,6 +106,36 @@ msgstr "Erledigt"
 #: index
 msgid "Resolved by {name}"
 msgstr "Erledigt von {name}"
+
+#. Default: "The CSV file could not be loaded."
+#: components/Blocks/CsvTable/CsvTable
+msgid "The CSV file could not be loaded."
+msgstr "Die CSV-Datei konnte nicht geladen werden."
+
+#. Default: "The CSV file holds no rows."
+#: components/Blocks/CsvTable/CsvTable
+msgid "The CSV file holds no rows."
+msgstr "Die CSV-Datei enthält keine Zeilen."
+
+#. Default: "The editor can't open yet: the texts for the language of this page ({language}) could not be loaded. Trying again…"
+#: components/PlateEditorForm/PlateEditorForm
+msgid "The editor can't open yet: the texts for the language of this page ({language}) could not be loaded. Trying again…"
+msgstr "Der Editor kann noch nicht geöffnet werden: Die Texte für die Sprache dieser Seite ({language}) konnten nicht geladen werden. Neuer Versuch …"
+
+#. Default: "The editor can't open: the texts for the language of this page ({language}) could not be loaded. Reload the page to try again."
+#: components/PlateEditorForm/PlateEditorForm
+msgid "The editor can't open: the texts for the language of this page ({language}) could not be loaded. Reload the page to try again."
+msgstr "Der Editor kann nicht geöffnet werden: Die Texte für die Sprache dieser Seite ({language}) konnten nicht geladen werden. Laden Sie die Seite neu, um es noch einmal zu versuchen."
+
+#. Default: "The file is not a CSV file."
+#: components/Blocks/CsvTable/CsvTable
+msgid "The file is not a CSV file."
+msgstr "Die Datei ist keine CSV-Datei."
+
+#. Default: "This page is being edited"
+#: index
+msgid "This page is being edited"
+msgstr ""
 
 #. Default: "Today"
 #: plate/plugins/date-picker-panel
@@ -96,6 +167,681 @@ msgstr "Beim Block {type} mit der ID {block} ist ein Fehler aufgetreten, er kann
 msgid "openSuggestionsCount"
 msgstr "{count} offene Vorschläge"
 
+#. Default: "Accordion settings"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.accordionSettings"
+msgstr ""
+
+#. Default: "Add a block to “{title}”"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.addBlockToPanel"
+msgstr ""
+
+#. Default: "Add panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.addPanel"
+msgstr ""
+
+#. Default: "Add a panel at the end"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.addPanelAtEnd"
+msgstr ""
+
+#. Default: "Link anchor"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.anchor"
+msgstr ""
+
+#. Default: "Links to #{anchor} open this panel and scroll to it."
+#: plate/i18n/plateMessages
+msgid "plate.accordion.anchorHint"
+msgstr ""
+
+#. Default: "Another panel already uses this anchor. Choose another one."
+#: plate/i18n/plateMessages
+msgid "plate.accordion.anchorTaken"
+msgstr ""
+
+#. Default: "All panels collapsed"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.announce.allCollapsed"
+msgstr ""
+
+#. Default: "All panels expanded"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.announce.allExpanded"
+msgstr ""
+
+#. Default: "Panel added at position {position} of {total}"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.announce.panelAdded"
+msgstr ""
+
+#. Default: "Panel duplicated"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.announce.panelDuplicated"
+msgstr ""
+
+#. Default: "Panel moved to position {position} of {total}"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.announce.panelMoved"
+msgstr ""
+
+#. Default: "Behaviour"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.behaviour"
+msgstr ""
+
+#. Default: "Block"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.block"
+msgstr ""
+
+#. Default: "Block actions"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.blockActions"
+msgstr ""
+
+#. Default: "{count} blocks"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.blocks"
+msgstr ""
+
+#. Default: "Collapse all"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.collapseAll"
+msgstr ""
+
+#. Default: "Collapse {title}"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.collapsePanel"
+msgstr ""
+
+#. Default: "{title} (copy)"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.copyTitle"
+msgstr ""
+
+#. Default: "Delete"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.delete"
+msgstr ""
+
+#. Default: "Delete panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.deletePanel"
+msgstr ""
+
+#. Default: "Duplicate"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.duplicate"
+msgstr ""
+
+#. Default: "Duplicate panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.duplicatePanel"
+msgstr ""
+
+#. Default: "Only one panel open at a time"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.exclusive"
+msgstr ""
+
+#. Default: "Applies to the published page. While editing, panels open and close independently so you can work on several at once."
+#: plate/i18n/plateMessages
+msgid "plate.accordion.exclusiveHint"
+msgstr ""
+
+#. Default: "Expand all"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.expandAll"
+msgstr ""
+
+#. Default: "Expand {title}"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.expandPanel"
+msgstr ""
+
+#. Default: "Inside an accordion, images always use the panel's full width, so size and alignment aren't offered."
+#: plate/i18n/plateMessages
+msgid "plate.accordion.innerImageNote"
+msgstr ""
+
+#. Default: "Insert a block at the top of “{title}”"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.insertBlockAtTop"
+msgstr ""
+
+#. Default: "Insert a block between block {before} and {after} of “{title}”"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.insertBlockBetween"
+msgstr ""
+
+#. Default: "Insert a panel between panels {before} and {after}"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.insertPanelBetween"
+msgstr ""
+
+#. Default: "Accordion"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.label"
+msgstr ""
+
+#. Default: "An accordion keeps at least one panel."
+#: plate/i18n/plateMessages
+msgid "plate.accordion.lastPanel"
+msgstr ""
+
+#. Default: "Move down"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.moveDown"
+msgstr ""
+
+#. Default: "Move panel down"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.movePanelDown"
+msgstr ""
+
+#. Default: "Move panel up"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.movePanelUp"
+msgstr ""
+
+#. Default: "Move up"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.moveUp"
+msgstr ""
+
+#. Default: "Accordions can't be placed inside an accordion."
+#: plate/i18n/plateMessages
+msgid "plate.accordion.noNesting"
+msgstr ""
+
+#. Default: "1 block"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.oneBlock"
+msgstr ""
+
+#. Default: "1 panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.onePanel"
+msgstr ""
+
+#. Default: "opens on load"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.opensOnLoad"
+msgstr ""
+
+#. Default: "Panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panel"
+msgstr ""
+
+#. Default: "Panel actions"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelActions"
+msgstr ""
+
+#. Default: "{count} panels"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelCount"
+msgstr ""
+
+#. Default: "Panel “{title}”"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelCrumb"
+msgstr ""
+
+#. Default: "Panel “{title}” deleted"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelDeleted"
+msgstr ""
+
+#. Default: "“{title}”"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelPlace"
+msgstr ""
+
+#. Default: "Panel {position} of {total} · {blocks}"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelPosition"
+msgstr ""
+
+#. Default: "Position"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelPositionActions"
+msgstr ""
+
+#. Default: "Panel settings"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panelSettings"
+msgstr ""
+
+#. Default: "Panels"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.panels"
+msgstr ""
+
+#. Default: "Open when the page loads"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.startOpen"
+msgstr ""
+
+#. Default: "Type text, or / for other blocks"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.textPlaceholder"
+msgstr ""
+
+#. Default: "Title"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.title"
+msgstr ""
+
+#. Default: "Untitled"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.untitled"
+msgstr ""
+
+#. Default: "Untitled panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.untitledPanel"
+msgstr ""
+
+#. Default: "untitled panel"
+#: plate/i18n/plateMessages
+msgid "plate.accordion.untitledPanelLower"
+msgstr ""
+
+#. Default: "Block duplicated"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.announce.blockDuplicated"
+msgstr ""
+
+#. Default: "Block moved to position {position} of {total}"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.announce.blockMoved"
+msgstr ""
+
+#. Default: "{level} selected"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.announce.levelSelected"
+msgstr ""
+
+#. Default: "Block actions"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.blockActions"
+msgstr ""
+
+#. Default: "{type} block deleted"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.blockDeleted"
+msgstr ""
+
+#. Default: "Block {position} of {total} in {place}"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.blockPosition"
+msgstr ""
+
+#. Default: "Separator"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.blockTypes.separator"
+msgstr ""
+
+#. Default: "Delete"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.delete"
+msgstr ""
+
+#. Default: "Move down"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.moveDown"
+msgstr ""
+
+#. Default: "Move up"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.moveUp"
+msgstr ""
+
+#. Default: "Page"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.page"
+msgstr ""
+
+#. Default: "Click a block, or the frame or label of a block that holds other blocks, such as an accordion, to see its settings here."
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.pageHint"
+msgstr ""
+
+#. Default: "Selection"
+#: plate/i18n/plateMessages
+msgid "plate.blockSettings.selection"
+msgstr ""
+
+#. Default: "Add column after"
+#: plate/i18n/plateMessages
+msgid "plate.grid.addAfter"
+msgstr ""
+
+#. Default: "Add column before"
+#: plate/i18n/plateMessages
+msgid "plate.grid.addBefore"
+msgstr ""
+
+#. Default: "Add a column"
+#: plate/i18n/plateMessages
+msgid "plate.grid.addColumn"
+msgstr ""
+
+#. Default: "After"
+#: plate/i18n/plateMessages
+msgid "plate.grid.after"
+msgstr ""
+
+#. Default: "Column added at position {position} of {total}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.announce.columnAdded"
+msgstr ""
+
+#. Default: "Column deleted"
+#: plate/i18n/plateMessages
+msgid "plate.grid.announce.columnDeleted"
+msgstr ""
+
+#. Default: "Column duplicated"
+#: plate/i18n/plateMessages
+msgid "plate.grid.announce.columnDuplicated"
+msgstr ""
+
+#. Default: "Column moved to position {position} of {total}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.announce.columnMoved"
+msgstr ""
+
+#. Default: "Appearance"
+#: plate/i18n/plateMessages
+msgid "plate.grid.appearance"
+msgstr ""
+
+#. Default: "Before"
+#: plate/i18n/plateMessages
+msgid "plate.grid.before"
+msgstr ""
+
+#. Default: "Column"
+#: plate/i18n/plateMessages
+msgid "plate.grid.column"
+msgstr ""
+
+#. Default: "Column actions"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnActions"
+msgstr ""
+
+#. Default: "{count} columns"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnCount"
+msgstr ""
+
+#. Default: "Column deleted"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnDeleted"
+msgstr ""
+
+#. Default: "Column {position}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnLabel"
+msgstr ""
+
+#. Default: "The content of column {from} moved to column {to}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnMerged"
+msgstr ""
+
+#. Default: "Column {position}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnN"
+msgstr ""
+
+#. Default: "Number of columns"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnNumber"
+msgstr ""
+
+#. Default: "Column {position} of {total}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnOf"
+msgstr ""
+
+#. Default: "column {position}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnPlace"
+msgstr ""
+
+#. Default: "Width: {size} of {parts} parts, set by the grid layout."
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnWidth"
+msgstr ""
+
+#. Default: "Columns"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columns"
+msgstr ""
+
+#. Default: "The content of columns {from} to {last} moved to column {to}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.columnsMerged"
+msgstr ""
+
+#. Default: "Delete column"
+#: plate/i18n/plateMessages
+msgid "plate.grid.deleteColumn"
+msgstr ""
+
+#. Default: "Delete grid"
+#: plate/i18n/plateMessages
+msgid "plate.grid.deleteGrid"
+msgstr ""
+
+#. Default: "A grid needs at least one column"
+#: plate/i18n/plateMessages
+msgid "plate.grid.deleteOnly"
+msgstr ""
+
+#. Default: "Drag to reorder column {position}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.dragColumn"
+msgstr ""
+
+#. Default: "Duplicate column"
+#: plate/i18n/plateMessages
+msgid "plate.grid.duplicateColumn"
+msgstr ""
+
+#. Default: "The grid has its most columns"
+#: plate/i18n/plateMessages
+msgid "plate.grid.duplicateFull"
+msgstr ""
+
+#. Default: "Type / to add a block"
+#: plate/i18n/plateMessages
+msgid "plate.grid.emptyColumn"
+msgstr ""
+
+#. Default: "A grid has at most {max} columns."
+#: plate/i18n/plateMessages
+msgid "plate.grid.fullHint"
+msgstr ""
+
+#. Default: "Gap"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gap"
+msgstr ""
+
+#. Default: "Large"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gapLarge"
+msgstr ""
+
+#. Default: "Medium"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gapMedium"
+msgstr ""
+
+#. Default: "Small"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gapSmall"
+msgstr ""
+
+#. Default: "Grid actions"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gridActions"
+msgstr ""
+
+#. Default: "Grid deleted"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gridDeleted"
+msgstr ""
+
+#. Default: "Grid settings"
+#: plate/i18n/plateMessages
+msgid "plate.grid.gridSettings"
+msgstr ""
+
+#. Default: "Headline"
+#: plate/i18n/plateMessages
+msgid "plate.grid.headline"
+msgstr ""
+
+#. Default: "Inside a grid, an image uses its column's width, so size and alignment aren't offered."
+#: plate/i18n/plateMessages
+msgid "plate.grid.innerImageNote"
+msgstr ""
+
+#. Default: "Inside a grid, a teaser shows its image above its text, so alignment isn't offered."
+#: plate/i18n/plateMessages
+msgid "plate.grid.innerTeaserNote"
+msgstr ""
+
+#. Default: "Insert a column at position {position}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.insertColumn"
+msgstr ""
+
+#. Default: "Grid"
+#: plate/i18n/plateMessages
+msgid "plate.grid.label"
+msgstr ""
+
+#. Default: "Layout"
+#: plate/i18n/plateMessages
+msgid "plate.grid.layout"
+msgstr ""
+
+#. Default: "Widths {ratio}"
+#: plate/i18n/plateMessages
+msgid "plate.grid.layoutName"
+msgstr ""
+
+#. Default: "Move left"
+#: plate/i18n/plateMessages
+msgid "plate.grid.moveLeft"
+msgstr ""
+
+#. Default: "Move right"
+#: plate/i18n/plateMessages
+msgid "plate.grid.moveRight"
+msgstr ""
+
+#. Default: "Grids can't be placed inside a grid."
+#: plate/i18n/plateMessages
+msgid "plate.grid.noNesting"
+msgstr ""
+
+#. Default: "1 column"
+#: plate/i18n/plateMessages
+msgid "plate.grid.oneColumn"
+msgstr ""
+
+#. Default: "Optional"
+#: plate/i18n/plateMessages
+msgid "plate.grid.optional"
+msgstr ""
+
+#. Default: "Position"
+#: plate/i18n/plateMessages
+msgid "plate.grid.position"
+msgstr ""
+
+#. Default: "Stacking follows the grid's own width, not the screen's."
+#: plate/i18n/plateMessages
+msgid "plate.grid.stackHint"
+msgstr ""
+
+#. Default: "Stack the columns on narrow widths"
+#: plate/i18n/plateMessages
+msgid "plate.grid.stackOnNarrow"
+msgstr ""
+
+#. Default: "Bold (⌘+B)"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.bold"
+msgstr ""
+
+#. Default: "Bulleted list"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.bulletedList"
+msgstr ""
+
+#. Default: "Heading 2"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.heading2"
+msgstr ""
+
+#. Default: "Heading 3"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.heading3"
+msgstr ""
+
+#. Default: "Heading 4"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.heading4"
+msgstr ""
+
+#. Default: "Indent"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.indent"
+msgstr ""
+
+#. Default: "Italic (⌘+I)"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.italic"
+msgstr ""
+
+#. Default: "Link"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.link"
+msgstr ""
+
+#. Default: "Numbered list"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.numberedList"
+msgstr ""
+
+#. Default: "Outdent"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.outdent"
+msgstr ""
+
+#. Default: "Redo"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.redo"
+msgstr ""
+
+#. Default: "Undo"
+#: plate/i18n/plateMessages
+msgid "plate.richtextEditor.undo"
+msgstr ""
+
 #. Default: "Actions"
 #: plate/i18n/plateMessages
 msgid "plate.slashMenu.groups.actions"
@@ -115,6 +861,11 @@ msgstr "Blöcke"
 #: plate/i18n/plateMessages
 msgid "plate.slashMenu.groups.textBlocks"
 msgstr "Textblöcke"
+
+#. Default: "Accordion"
+#: plate/i18n/plateMessages
+msgid "plate.slashMenu.items.accordion"
+msgstr ""
 
 #. Default: "Blockquote"
 #: plate/i18n/plateMessages
@@ -140,6 +891,11 @@ msgstr "Einen hervorgehobenen Block einfügen."
 #: plate/i18n/plateMessages
 msgid "plate.slashMenu.items.codeBlock"
 msgstr "Codeblock"
+
+#. Default: "Grid"
+#: plate/i18n/plateMessages
+msgid "plate.slashMenu.items.grid"
+msgstr ""
 
 #. Default: "Heading 2"
 #: plate/i18n/plateMessages
@@ -210,3 +966,628 @@ msgstr "Aufklappbereich"
 #: plate/i18n/plateMessages
 msgid "plate.slashMenu.noResults"
 msgstr "Keine Ergebnisse"
+
+#. Default: "Background color"
+#: plate/i18n/plateMessages
+msgid "plate.table.backgroundColor"
+msgstr "Hintergrundfarbe"
+
+#. Default: "Bottom Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.bottom"
+msgstr "Rahmen unten"
+
+#. Default: "Left Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.left"
+msgstr "Rahmen links"
+
+#. Default: "No Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.none"
+msgstr "Kein Rahmen"
+
+#. Default: "Outside Borders"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.outside"
+msgstr "Rahmen außen"
+
+#. Default: "Right Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.right"
+msgstr "Rahmen rechts"
+
+#. Default: "Top Border"
+#: plate/i18n/plateMessages
+msgid "plate.table.borders.top"
+msgstr "Rahmen oben"
+
+#. Default: "Calculation"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculation"
+msgstr "Berechnung"
+
+#. Default: "Average"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.average"
+msgstr "Durchschnitt"
+
+#. Default: "Count"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.count"
+msgstr "Anzahl"
+
+#. Default: "Maximum"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.max"
+msgstr "Maximum"
+
+#. Default: "Minimum"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.min"
+msgstr "Minimum"
+
+#. Default: "None"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.none"
+msgstr "Keine"
+
+#. Default: "Sum"
+#: plate/i18n/plateMessages
+msgid "plate.table.calculations.sum"
+msgstr "Summe"
+
+#. Default: "Cell borders"
+#: plate/i18n/plateMessages
+msgid "plate.table.cellBorders"
+msgstr "Zellrahmen"
+
+#. Default: "Center table"
+#: plate/i18n/plateMessages
+msgid "plate.table.centerTable"
+msgstr "Tabelle zentrieren"
+
+#. Default: "Clear"
+#: plate/i18n/plateMessages
+msgid "plate.table.clearColor"
+msgstr "Farbe entfernen"
+
+#. Default: "Clear filter"
+#: plate/i18n/plateMessages
+msgid "plate.table.clearFilter"
+msgstr "Filter löschen"
+
+#. Default: "Colors"
+#: plate/i18n/plateMessages
+msgid "plate.table.colors"
+msgstr "Farben"
+
+#. Default: "Delete column"
+#: plate/i18n/plateMessages
+msgid "plate.table.deleteColumn"
+msgstr "Spalte löschen"
+
+#. Default: "Delete row"
+#: plate/i18n/plateMessages
+msgid "plate.table.deleteRow"
+msgstr "Zeile löschen"
+
+#. Default: "Delete table"
+#: plate/i18n/plateMessages
+msgid "plate.table.deleteTable"
+msgstr "Tabelle löschen"
+
+#. Default: "Drag to move the column"
+#: plate/i18n/plateMessages
+msgid "plate.table.dragColumn"
+msgstr "Ziehen, um die Spalte zu verschieben"
+
+#. Default: "Drag to move the row"
+#: plate/i18n/plateMessages
+msgid "plate.table.dragRow"
+msgstr "Ziehen, um die Zeile zu verschieben"
+
+#. Default: "Filter rows…"
+#: plate/i18n/plateMessages
+msgid "plate.table.filterRows"
+msgstr "Zeilen filtern …"
+
+#. Default: "Filter table"
+#: plate/i18n/plateMessages
+msgid "plate.table.filterTable"
+msgstr "Tabelle filtern"
+
+#. Default: "Footer row"
+#: plate/i18n/plateMessages
+msgid "plate.table.footerRow"
+msgstr "Fußzeile"
+
+#. Default: "Header row"
+#: plate/i18n/plateMessages
+msgid "plate.table.headerRow"
+msgstr "Kopfzeile"
+
+#. Default: "Insert column after"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertColumnAfter"
+msgstr "Spalte rechts einfügen"
+
+#. Default: "Insert column before"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertColumnBefore"
+msgstr "Spalte links einfügen"
+
+#. Default: "Insert row after"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertRowAfter"
+msgstr "Zeile unterhalb einfügen"
+
+#. Default: "Insert row before"
+#: plate/i18n/plateMessages
+msgid "plate.table.insertRowBefore"
+msgstr "Zeile oberhalb einfügen"
+
+#. Default: "Merge cells"
+#: plate/i18n/plateMessages
+msgid "plate.table.mergeCells"
+msgstr "Zellen verbinden"
+
+#. Default: "Move column left"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveColumnLeft"
+msgstr "Spalte nach links verschieben"
+
+#. Default: "Move column right"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveColumnRight"
+msgstr "Spalte nach rechts verschieben"
+
+#. Default: "Move row down"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveRowDown"
+msgstr "Zeile nach unten verschieben"
+
+#. Default: "Move row up"
+#: plate/i18n/plateMessages
+msgid "plate.table.moveRowUp"
+msgstr "Zeile nach oben verschieben"
+
+#. Default: "Resize column"
+#: plate/i18n/plateMessages
+msgid "plate.table.resizeColumn"
+msgstr "Spaltenbreite ändern"
+
+#. Default: "Resize the last column"
+#: plate/i18n/plateMessages
+msgid "plate.table.resizeLastColumn"
+msgstr "Breite der letzten Spalte ändern"
+
+#. Default: "Resize table"
+#: plate/i18n/plateMessages
+msgid "plate.table.resizeTable"
+msgstr "Tabellenbreite ändern"
+
+#. Default: "{shown} of {total} rows"
+#: plate/i18n/plateMessages
+msgid "plate.table.rowCount"
+msgstr "{shown} von {total} Zeilen"
+
+#. Default: "{count} skipped"
+#: plate/i18n/plateMessages
+msgid "plate.table.skippedCells"
+msgstr "{count} übersprungen"
+
+#. Default: "Sort by {column}"
+#: plate/i18n/plateMessages
+msgid "plate.table.sortBy"
+msgstr "Nach {column} sortieren"
+
+#. Default: "Split cell"
+#: plate/i18n/plateMessages
+msgid "plate.table.splitCell"
+msgstr "Zelle teilen"
+
+#. Default: "Table {width}"
+#: plate/i18n/plateMessages
+msgid "plate.table.tableWidth"
+msgstr "Tabelle {width}"
+
+#. Default: "Width"
+#: plate/i18n/plateMessages
+msgid "plate.table.width"
+msgstr "Breite"
+
+#. Default: "The table takes the width of the surrounding block"
+#: plate/i18n/plateMessages
+msgid "plate.table.widthNested"
+msgstr "Die Tabelle übernimmt die Breite des umgebenden Blocks"
+
+#. Default: "Text width"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.default"
+msgstr "Lesespalte"
+
+#. Default: "Full width"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.full"
+msgstr "Vollbreite"
+
+#. Default: "Wide"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.layout"
+msgstr "Breit"
+
+#. Default: "Medium"
+#: plate/i18n/plateMessages
+msgid "plate.table.widths.medium"
+msgstr "Mittel"
+
+#. Default: "Undo"
+#: plate/i18n/plateMessages
+msgid "plate.undo"
+msgstr ""
+
+#. Default: "Undone"
+#: plate/i18n/plateMessages
+msgid "plate.undone"
+msgstr ""
+
+#. Default: "Added"
+#: components/PlateDiff/messages
+msgid "plateDiff.added"
+msgstr "Hinzugefügt"
+
+#. Default: "Changed"
+#: components/PlateDiff/messages
+msgid "plateDiff.changed"
+msgstr "Geändert"
+
+#. Default: "Link"
+#: components/PlateDiff/messages
+msgid "plateDiff.linkTarget"
+msgstr "Link"
+
+#. Default: "Not in this version"
+#: components/PlateDiff/messages
+msgid "plateDiff.notInThisVersion"
+msgstr "Nicht in dieser Version"
+
+#. Default: "Alignment"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.align"
+msgstr "Ausrichtung"
+
+#. Default: "Alternative text"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.alt"
+msgstr "Alternativtext"
+
+#. Default: "Background colour"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.backgroundColor"
+msgstr "Hintergrundfarbe"
+
+#. Default: "Width"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.blockWidth"
+msgstr "Breite"
+
+#. Default: "Caption"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.caption"
+msgstr "Bildunterschrift"
+
+#. Default: "Checked"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.checked"
+msgstr "Abgehakt"
+
+#. Default: "Column widths"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.colSizes"
+msgstr "Spaltenbreiten"
+
+#. Default: "Text colour"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.color"
+msgstr "Textfarbe"
+
+#. Default: "Link"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.href"
+msgstr "Link"
+
+#. Default: "Icon"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.icon"
+msgstr "Symbol"
+
+#. Default: "Indentation"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.indent"
+msgstr "Einrückung"
+
+#. Default: "Language"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.lang"
+msgstr "Sprache"
+
+#. Default: "Line height"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.lineHeight"
+msgstr "Zeilenhöhe"
+
+#. Default: "List start"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.listStart"
+msgstr "Listenbeginn"
+
+#. Default: "List type"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.listStyleType"
+msgstr "Listentyp"
+
+#. Default: "Block type"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.type"
+msgstr "Blocktyp"
+
+#. Default: "Source"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.url"
+msgstr "Quelle"
+
+#. Default: "Variant"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.variant"
+msgstr "Variante"
+
+#. Default: "Size"
+#: components/PlateDiff/messages
+msgid "plateDiff.prop.width"
+msgstr "Größe"
+
+#. Default: "Removed"
+#: components/PlateDiff/messages
+msgid "plateDiff.removed"
+msgstr "Entfernt"
+
+#. Default: "Removed in this version"
+#: components/PlateDiff/messages
+msgid "plateDiff.removedInThisVersion"
+msgstr "In dieser Version entfernt"
+
+#. Default: "Suggestion changed"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.changed"
+msgstr "Vorschlag geändert"
+
+#. Default: "Suggested insertion"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.insert"
+msgstr "Einfügung vorgeschlagen"
+
+#. Default: "Suggested insertion accepted"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.insertAccepted"
+msgstr "Vorgeschlagene Einfügung angenommen"
+
+#. Default: "Suggested removal"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.remove"
+msgstr "Löschung vorgeschlagen"
+
+#. Default: "Suggested removal rejected"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.removeRejected"
+msgstr "Vorgeschlagene Löschung abgelehnt"
+
+#. Default: "Suggested formatting"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.update"
+msgstr "Formatierung vorgeschlagen"
+
+#. Default: "Suggested formatting accepted or rejected"
+#: components/PlateDiff/messages
+msgid "plateDiff.suggestion.updateResolved"
+msgstr "Vorgeschlagene Formatierung angenommen oder abgelehnt"
+
+#. Default: "Centred"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.align.center"
+msgstr "Zentriert"
+
+#. Default: "Justified"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.align.justify"
+msgstr "Blocksatz"
+
+#. Default: "Left"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.align.left"
+msgstr "Links"
+
+#. Default: "Right"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.align.right"
+msgstr "Rechts"
+
+#. Default: "Standard"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.blockWidth.default"
+msgstr "Standard"
+
+#. Default: "Full width"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.blockWidth.full"
+msgstr "Volle Breite"
+
+#. Default: "Wide"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.blockWidth.layout"
+msgstr "Breit"
+
+#. Default: "Medium"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.blockWidth.medium"
+msgstr "Mittel"
+
+#. Default: "Narrow"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.blockWidth.narrow"
+msgstr "Schmal"
+
+#. Default: "Wide"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.blockWidth.wide"
+msgstr "Breit"
+
+#. Default: "{sizes} px"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.colSizes"
+msgstr "{sizes} px"
+
+#. Default: "Bulleted list"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.list.bulleted"
+msgstr "Aufzählung"
+
+#. Default: "Numbered list"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.list.numbered"
+msgstr "Nummerierte Liste"
+
+#. Default: "To-do list"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.list.todo"
+msgstr "Aufgabenliste"
+
+#. Default: "no"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.no"
+msgstr "nein"
+
+#. Default: "not set"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.notSet"
+msgstr "nicht gesetzt"
+
+#. Default: "Large"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.size.l"
+msgstr "Groß"
+
+#. Default: "Medium"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.size.m"
+msgstr "Mittel"
+
+#. Default: "Small"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.size.s"
+msgstr "Klein"
+
+#. Default: "Quote"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.blockquote"
+msgstr "Zitat"
+
+#. Default: "Callout"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.callout"
+msgstr "Hinweisbox"
+
+#. Default: "Code"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.code_block"
+msgstr "Code"
+
+#. Default: "Heading 1"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.h1"
+msgstr "Überschrift 1"
+
+#. Default: "Heading 2"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.h2"
+msgstr "Überschrift 2"
+
+#. Default: "Heading 3"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.h3"
+msgstr "Überschrift 3"
+
+#. Default: "Heading 4"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.h4"
+msgstr "Überschrift 4"
+
+#. Default: "Heading 5"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.h5"
+msgstr "Überschrift 5"
+
+#. Default: "Heading 6"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.h6"
+msgstr "Überschrift 6"
+
+#. Default: "Divider"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.hr"
+msgstr "Trennlinie"
+
+#. Default: "Image"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.img"
+msgstr "Bild"
+
+#. Default: "Paragraph"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.p"
+msgstr "Absatz"
+
+#. Default: "Table"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.table"
+msgstr "Tabelle"
+
+#. Default: "Toggle"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.type.toggle"
+msgstr "Aufklappbereich"
+
+#. Default: "Error"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.variant.error"
+msgstr "Fehler"
+
+#. Default: "Info"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.variant.info"
+msgstr "Info"
+
+#. Default: "Note"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.variant.note"
+msgstr "Notiz"
+
+#. Default: "Success"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.variant.success"
+msgstr "Erfolg"
+
+#. Default: "Warning"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.variant.warning"
+msgstr "Warnung"
+
+#. Default: "yes"
+#: components/PlateDiff/messages
+msgid "plateDiff.value.yes"
+msgstr "ja"
+
+#. Default: "{name} is editing this page"
+#: index
+msgid "{name} is editing this page"
+msgstr ""

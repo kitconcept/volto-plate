@@ -6,8 +6,8 @@
  *   clicking an entry shows its anchor in the URL. Port of option A of
  *   https://github.com/plone/aurora/pull/528 until Aurora settles on an
  *   anchor scheme; remove this shadow once it does.
- * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.36/packages/plate/components/ui/toc-node-static.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.36
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.37/packages/plate/components/ui/toc-node-static.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.37
  * DATE: 2026-12-10
  * DEVELOPER: @sneridagh
  * TICKET: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/888

@@ -161,7 +161,7 @@ class TestUpgradeStep:
         setup_tool = api.portal.get_tool("portal_setup")
         profile = "kitconcept.plate:default"
         setup_tool.setLastVersionForProfile(profile, "20260623001")
-        setup_tool.upgradeProfile(profile)
+        setup_tool.upgradeProfile(profile, dest="20261112001")
         assert setup_tool.getLastVersionForProfile(profile) == ("20261112001",)
         assert content["page"].blocks == migrated_blocks()
 

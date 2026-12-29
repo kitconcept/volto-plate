@@ -3,10 +3,15 @@ import { ImageSchema } from '../components/Blocks/Image/schema';
 import type { BlockConfigBase } from '@plone/types';
 import ImageEdit from '../components/Blocks/Image/Edit';
 import ImageView from '../components/Blocks/Image/View';
+import CsvTableEdit from '../components/Blocks/CsvTable/Edit';
+import CsvTableView from '../components/Blocks/CsvTable/View';
+import { CsvTableSchema } from '../components/Blocks/CsvTable/schema';
+import tableSVG from '@plone/volto/icons/table.svg';
 // Backport Seven's typings
 declare module '@plone/types' {
   export interface BlocksConfigData {
     plateimage: BlockConfigBase;
+    csvtable: BlockConfigBase;
   }
   export interface PlateBlocksConfigData {
     [key: string]: PlateBlockConfigBase;
@@ -111,10 +116,29 @@ export default function install(config: ConfigType) {
     schemaEnhancer: undefined,
   };
 
+  // A CSV file of the site shown as a wiki table, only in Plate documents.
+  config.blocks.blocksConfig.csvtable = {
+    id: 'csvtable',
+    title: 'CSV table',
+    icon: tableSVG,
+    group: 'common',
+    view: CsvTableView,
+    edit: CsvTableEdit,
+    blockSchema: CsvTableSchema,
+    restricted: true,
+    mostUsed: false,
+    sidebarTab: 1,
+  };
+
   // Every top-level native block of the wiki editor is registered, so the
   // editor stores its width as soon as the block is created. An unregistered
   // block only gets its width when the page is loaded again, which the
   // history diff then shows as a change nobody made.
+  //
+  // The styles need the entries too: `@plone/plate` gives a block its
+  // `data-block-type` and a list item its `data-list-style-type` only when
+  // its type is registered here, and `theme/typeset.scss` finds list items
+  // by that attribute.
   for (const type of NATIVE_BLOCK_TYPES) {
     config.blocks.plateBlocksConfig[type] = {
       ...config.blocks.plateBlocksConfig[type],
@@ -124,6 +148,13 @@ export default function install(config: ConfigType) {
       },
     };
   }
+
+  // Tables can be wider than the text. `medium` is a step that only tables
+  // have: it's not in `config.blocks.widths`, `@plone/plate` styles it.
+  config.blocks.plateBlocksConfig.table.blockWidth = {
+    defaultWidth: 'default',
+    widths: ['default', 'medium', 'layout', 'full'],
+  };
 
   return config;
 }

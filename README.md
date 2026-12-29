@@ -138,6 +138,43 @@ Update the `pyproject.toml` and `package.json` on your project to use the latest
 - mentions, comments, discussions, and suggestions
 - Markdown and DOCX parsing support
 
+### Content language of tables
+
+What a table calculation reads and writes, the note about skipped cells, and the sorting of a table in the view follow the content language: the language of the page, or the default language of the site for a page without one. They never follow the language of the interface, so a German page reads `1.200,50` and writes "1 übersprungen" also for an editor with an English interface.
+
+- Every editor and renderer the package creates gets the content language: the page editor, the page view, the CSV table block, and both sides of the history diff.
+- When the content language is not the language of the interface, the package loads the texts of that language, the one file Volto loads when a visitor switches to it: for a language with a region (`de-at`) the file of the region when the site has one, else the file of the language (`de`). The numbers follow the notation of the full tag.
+- The one text the editor writes in the content language is the note of a table calculation ("1 skipped"). A page that has a table that calculates when it is opened waits for the texts, so no stored note is rewritten in another language; while they can't be loaded, the editor says so, and after three tries it says to reload the page. Every other page opens at once. A calculation made there before the texts arrive has its note in the language of the interface until the table is calculated again.
+- After a change of the Language field the editor keeps the language before until the new texts are there, so the numbers and the note of a calculation are never in two languages.
+- A text is taken from the file of the region where it has one, else from the file of the language, else from the interface.
+- The view loads them only for a page with a table that calculates, and doesn't wait for them.
+- A new translation is edited in the language it is created in.
+- Volto often shows the interface in the language of a page that has one: the server does when the language, or its base language, is one of `supportedLanguages`, and a navigation in the browser does, a moment later, when the tag is one of them exactly. In every other case, and for every page without a language, the interface and the content language can differ.
+
+### History diff
+
+The difference between two versions of a page with a Plate document, in the history of the page (`…/diff?one=1&two=2`). Volto's diff shows nothing for a Plate document, so the package brings its own, computed with `@platejs/diff` and rendered with the read-only renderer of the page view.
+
+- split view with one row per block, and unified view
+- changed words are marked as whole words; added, removed, and changed blocks get a label
+- a changed setting of a block reads as old and new value, for example "Alignment: Left → Centred" or "Width: Medium → 1180px"
+- a link with a changed target shows the old and the new address
+- tables: added, removed, and moved rows, and in the split view each side with its own column widths, width, and alignment
+- a change of the formatting says what changed in its tooltip, also for screen readers
+- a comment is no change: a version made by a comment shows none. Commented text is highlighted; unlike the page view, the diff doesn't know which comments are resolved and highlights them all alike
+- suggestions are compared: a suggested word shows as added text with the look of a suggestion, and accepting or rejecting a suggestion shows as a change that says so ("Suggested insertion accepted")
+- the labels are translated; German comes with the package
+
+A page has a history when its type keeps versions. The backend package sets that for `WikiPage` and `Workspace`; a site with other Plate content types does it in its own `repositorytool.xml`.
+
+The diff reaches Volto through two shadowed components, `Diff.jsx` and `DiffField.jsx` (`src/customizations/volto/components/manage/Diff`). They take over only for content with a Plate region; fields and content without one keep Volto's diff, except that a date that is not set reads "not set" instead of 1 January 1970.
+
+The code is in `src/components/PlateDiff`. A site whose page view repairs stored values before it renders them does the same for the diff by shadowing `storedValue.ts` there.
+
+### Styles and the block configuration
+
+`theme/typeset.scss` spaces list items by their `data-list-style-type` attribute, in the editor and in the view. `@plone/plate` sets it, like `data-block-type`, only for a block type with an entry in `config.blocks.plateBlocksConfig`. The package registers every native block type of the wiki editor (`src/config/blocks.ts`); a host that removes the entry of `p` loses the space between list items.
+
 ### Backend integration
 
 - backend serializers and deserializers for persisted Plate discussions

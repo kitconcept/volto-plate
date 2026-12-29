@@ -2,8 +2,8 @@
  * OVERRIDE block-discussion.tsx
  * REASON: Bulk "Accept all" / "Reject all" actions below the
  *   suggestion list when a block has more than one open suggestion.
- * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.13/packages/plate/components/ui/block-discussion.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.13
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.37/packages/plate/components/ui/block-discussion.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.37
  * DATE: 2026-08-25
  * DEVELOPER: @iFlameing
  * PULL REQUEST: https://github.com/kitconcept/volto-plate/pull/58

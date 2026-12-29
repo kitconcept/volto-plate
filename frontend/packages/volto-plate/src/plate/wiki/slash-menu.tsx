@@ -4,7 +4,7 @@ import type {
 } from '@plone/plate/components/editor/plugins/slash-menu';
 import { CODE_DRAWING_KEY, insertCodeDrawing } from '@platejs/code-drawing';
 import { PLONE_BLOCK_TYPE } from '@plone/helpers';
-import { ImageIcon, WorkflowIcon } from 'lucide-react';
+import { FileSpreadsheetIcon, ImageIcon, WorkflowIcon } from 'lucide-react';
 import { KEYS, PathApi } from 'platejs';
 import type { PlateEditor } from 'platejs/react';
 import { defineMessages } from 'react-intl';
@@ -13,8 +13,10 @@ import {
   fallbackTranslate,
   type TranslateFunction,
 } from '@plone/plate/components/editor/plugins/i18n';
+import { insertWikiTable } from './insert-wiki-table';
 
 const messages = defineMessages({
+  csvTable: { id: 'CSV table', defaultMessage: 'CSV table' },
   diagram: { id: 'Diagram', defaultMessage: 'Diagram' },
   image: { id: 'Image', defaultMessage: 'Image' },
 });
@@ -80,6 +82,18 @@ const createDiagramSlashItem = (t: TranslateFunction) => ({
   onSelect: insertDiagram,
 });
 
+const createCsvTableSlashItem = (t: TranslateFunction) => ({
+  icon: <FileSpreadsheetIcon />,
+  keywords: ['csv', 'table', 'data', 'file', 'spreadsheet'],
+  label: t(messages.csvTable.id, {
+    defaultValue: messages.csvTable.defaultMessage,
+  }),
+  value: 'block_csvtable',
+  onSelect: (editor: PlateEditor) => {
+    insertPloneBlock(editor, 'csvtable');
+  },
+});
+
 export const slashMenu: SlashMenuConfig = {
   extendGroups: (groups, _editor, { t = fallbackTranslate }) =>
     groups
@@ -87,6 +101,17 @@ export const slashMenu: SlashMenuConfig = {
       .map((group) => ({
         ...group,
         items: group.items.filter((item) => item.value !== KEYS.toggle),
+      }))
+      .map((group) => ({
+        ...group,
+        items: group.items.flatMap((item) =>
+          item.value === KEYS.table
+            ? [
+                { ...item, onSelect: insertWikiTable },
+                createCsvTableSlashItem(t),
+              ]
+            : [item],
+        ),
       }))
       .map((group) => {
         if (group.group === 'Actions') {

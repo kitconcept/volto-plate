@@ -47,6 +47,7 @@ const SlateAndPlateStory = (
           <PlateEditor
             {...props}
             value={value}
+            contentLanguage="en"
             onChange={(options) => setValue(options.value)}
           />
         </div>

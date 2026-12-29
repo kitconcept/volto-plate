@@ -26,6 +26,33 @@ export function hasPlateRegion(blocks: Blocks | null | undefined): boolean {
 }
 
 /**
+ * Whether two regions hold the same document: the same JSON, where two
+ * strings also count as the same when `sameString` says so. The key order of
+ * objects doesn't matter.
+ */
+export function isSameRegion(
+  a: unknown,
+  b: unknown,
+  sameString: (a: string, b: string) => boolean = () => false,
+): boolean {
+  if (a === b) return true;
+  if (typeof a === 'string' && typeof b === 'string') return sameString(a, b);
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const keysA = Object.keys(a);
+  if (keysA.length !== Object.keys(b).length) return false;
+  return keysA.every(
+    (key) =>
+      Object.hasOwn(b, key) &&
+      isSameRegion(
+        (a as Record<string, unknown>)[key],
+        (b as Record<string, unknown>)[key],
+        sameString,
+      ),
+  );
+}
+
+/**
  * Renames the legacy `__somersault__` block to the `main` region with the
  * `plate` type, keeping its other fields, like `discussions`, and drops
  * `__somersault__` from `blocks_layout.items`. If both exist, `main` wins and

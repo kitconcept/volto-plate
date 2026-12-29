@@ -1,8 +1,8 @@
 /**
  * OVERRIDE comment.tsx
  * REASON: PersonPill component to render the comment author instead of the Avatar/AvatarFallback initial-letter avatar.
- * FILE: https://github.com/plone/aurora/blob/1.0.0-alpha.18/packages/plate/components/ui/comment.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.18
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.37/packages/plate/components/ui/comment.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.37
  * DATE: 2026-08-25
  * DEVELOPER: @iFlameing
  * PULL REQUEST: https://github.com/kitconcept/volto-plate/pull/55

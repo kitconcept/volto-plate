@@ -173,3 +173,60 @@ test('Dropping an image uploads to the parent folder in add view', async ({
   expect(uploadResponse.url()).toContain(`/++api++/${workspaceId}`);
   expect(uploadResponse.url()).not.toContain('/add?type=WikiPage');
 });
+
+test('Dropping a file that is no image leaves the page as it is', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await login(page);
+
+  const { contentPath } = await createWikiPage(page, {
+    contentId: 'file-drop-page',
+    contentTitle: 'File drop page',
+    wikiId: 'wiki-file-drop',
+    transition: 'publish',
+    bodyModifier: withEmptySomersaultBody,
+  });
+  await page.goto(`${contentPath}/edit`, { waitUntil: 'networkidle' });
+  await waitForPlateEditorReady(page);
+  const editable = page.locator('.slate-editor[data-slate-editor]');
+  const editorHandle = await getEditorHandle(page, editable);
+  const texts = () =>
+    editorHandle.evaluate((editor: any) =>
+      editor.children.map((node: any) => [node.type, node.children[0].text]),
+    );
+  const before = await texts();
+
+  // The file is dragged over the paragraph and dropped on it, as the drag
+  // and drop of blocks sees it.
+  await editable
+    .locator('[data-slate-node="element"]')
+    .nth(1)
+    .evaluate((element) => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(
+        new File(['%PDF-1.7'], 'notes.pdf', { type: 'application/pdf' }),
+      );
+      const rect = element.getBoundingClientRect();
+      for (const type of ['dragenter', 'dragover', 'dragover', 'drop']) {
+        element.dispatchEvent(
+          new DragEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            clientX: rect.left + 20,
+            clientY: rect.top + rect.height / 2,
+            dataTransfer,
+          }),
+        );
+      }
+    });
+
+  await page.waitForTimeout(500);
+  expect(errors).toEqual([]);
+  expect(await texts()).toEqual(before);
+  expect(before).toEqual([
+    ['title', 'File drop page'],
+    ['p', ''],
+  ]);
+});
