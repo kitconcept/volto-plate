@@ -11,7 +11,7 @@ import {
 } from '@plone/plate/components/editor';
 import { hasTableCalculation } from '@plone/plate/components/editor/plugins/table/table-calc';
 import wikiEditorRenderer from '../../plate/presets/wiki-renderer';
-import { getPlateRegion } from '../../helpers/plateRegion';
+import { getPlateRegion, isSameRegion } from '../../helpers/plateRegion';
 import {
   normalizeDiscussions,
   normalizeUsers,
@@ -38,6 +38,10 @@ type PlateRegion = {
 const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 
+/** The same address, as the backend gives it to the server and the browser. */
+const isSameAddress = (a: string, b: string) =>
+  flattenToAppURL(a) === flattenToAppURL(b);
+
 const PlateEditorRenderer = ({ content }: PlateEditorRendererProps) => {
   const intl = useIntl();
   // Tables calculate and sort in the language of the page.
@@ -50,6 +54,9 @@ const PlateEditorRenderer = ({ content }: PlateEditorRendererProps) => {
   const [plateRegion, setPlateRegion] = React.useState<PlateRegion | null>(
     contentBlock ?? null,
   );
+  // What the view shows: the content block, or the block of a later change
+  // made in the view, such as a new comment.
+  const shownRegion = React.useRef<PlateRegion | null>(contentBlock ?? null);
   // The view asks for a text in the content language only to calculate the footer
   // of a table again while a visitor filters it, so the texts are loaded
   // only for a page with such a table. The view does not wait for them.
@@ -72,7 +79,14 @@ const PlateEditorRenderer = ({ content }: PlateEditorRendererProps) => {
     // the controller here on mount would discard and rebuild the whole tree.
     if (lastContentBlock.current === contentBlock) return;
     lastContentBlock.current = contentBlock;
-    setPlateRegion(contentBlock ?? null);
+    // Volto loads the content again in the browser after the server rendered
+    // it. That gives a new object with the document the view shows already
+    // (the backend may give addresses with another host), which needs no new
+    // tree either: a new tree mounts every block again.
+    const nextRegion = contentBlock ?? null;
+    if (isSameRegion(shownRegion.current, nextRegion, isSameAddress)) return;
+    shownRegion.current = nextRegion;
+    setPlateRegion(nextRegion);
     renderedValue.current = contentBlock?.value;
     setRevision((current) => current + 1);
   }, [contentBlock]);
@@ -83,6 +97,7 @@ const PlateEditorRenderer = ({ content }: PlateEditorRendererProps) => {
       JSON.stringify(renderedValue.current) !== JSON.stringify(nextBlock.value);
 
     renderedValue.current = nextBlock.value;
+    shownRegion.current = nextBlock;
     setPlateRegion(nextBlock);
     if (valueChanged) {
       pendingScrollPosition.current = { x: window.scrollX, y: window.scrollY };

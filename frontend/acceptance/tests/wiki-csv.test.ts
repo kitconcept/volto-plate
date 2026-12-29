@@ -280,6 +280,26 @@ test.describe('the CSV table block', () => {
     ).toBeVisible();
   });
 
+  test('downloads the file once for a view', async ({ page }) => {
+    const { path, file } = await createCsvPage(page);
+    const downloads: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/@@download/')) downloads.push(request.url());
+    });
+    await openInView(page, path);
+    await expect(rows(page)).toHaveCount(7);
+    await page.waitForLoadState('networkidle');
+    expect(downloads.map((url) => new URL(url).pathname)).toEqual([
+      `${file}/@@download/file`,
+    ]);
+
+    // Also in the editor.
+    downloads.length = 0;
+    await page.goto(`${path}/edit`, { waitUntil: 'networkidle' });
+    await expect(rows(page)).toHaveCount(7);
+    expect(downloads).toHaveLength(1);
+  });
+
   test('has no space under the table', async ({ page }) => {
     const { path } = await createCsvPage(page);
     await openInView(page, path);

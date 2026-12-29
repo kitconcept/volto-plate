@@ -1,0 +1,1 @@
+The view of a page is no longer built twice in the browser, which mounted every block twice and downloaded the file of a CSV table twice. @reekitconcept

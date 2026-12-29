@@ -4,6 +4,7 @@ import { MAIN_REGION, PLATE_TYPE, SOMERSAULT_KEY } from '../constants';
 import {
   getPlateRegion,
   hasPlateRegion,
+  isSameRegion,
   migrateSomersaultRegion,
 } from './plateRegion';
 
@@ -115,5 +116,61 @@ describe('migrateSomersaultRegion', () => {
       blocks: undefined,
       blocksLayout: undefined,
     });
+  });
+});
+
+describe('isSameRegion', () => {
+  const region = (url = '/wiki/data.csv', text = 'Hello') => ({
+    '@type': PLATE_TYPE,
+    users: {},
+    value: [
+      { type: 'p', children: [{ text, bold: true }] },
+      {
+        type: 'ploneBlock',
+        '@type': 'csvtable',
+        url,
+        children: [{ text: '' }],
+      },
+    ],
+  });
+  const samePath = (a: string, b: string) =>
+    a.replace('http://backend:8080/Plone', '') ===
+    b.replace('http://backend:8080/Plone', '');
+
+  it('is true for the same object and for a copy of it', () => {
+    const a = region();
+    expect(isSameRegion(a, a)).toBe(true);
+    expect(isSameRegion(a, region())).toBe(true);
+    expect(isSameRegion(undefined, undefined)).toBe(true);
+  });
+
+  it('does not depend on the order of the keys', () => {
+    const { users, ...rest } = region();
+    expect(isSameRegion(region(), { ...rest, users })).toBe(true);
+  });
+
+  it('is false when a text, a mark, a node or a field differs', () => {
+    expect(isSameRegion(region(), region('/wiki/data.csv', 'Bye'))).toBe(false);
+    expect(isSameRegion(region(), region('/wiki/other.csv'))).toBe(false);
+    const fewer = region();
+    fewer.value.pop();
+    expect(isSameRegion(region(), fewer)).toBe(false);
+    expect(isSameRegion(fewer, region())).toBe(false);
+    expect(isSameRegion(region(), { ...region(), discussions })).toBe(false);
+    expect(isSameRegion({ ...region(), discussions }, region())).toBe(false);
+    expect(isSameRegion(region(), undefined)).toBe(false);
+    expect(isSameRegion(null, region())).toBe(false);
+    expect(isSameRegion({ a: undefined }, { b: undefined })).toBe(false);
+    expect(isSameRegion([], {})).toBe(false);
+    expect(isSameRegion({ a: 1 }, { a: '1' })).toBe(false);
+  });
+
+  it('asks the given function about strings that differ', () => {
+    const backend = region('http://backend:8080/Plone/wiki/data.csv');
+    expect(isSameRegion(backend, region())).toBe(false);
+    expect(isSameRegion(backend, region(), samePath)).toBe(true);
+    expect(isSameRegion(backend, region('/wiki/other.csv'), samePath)).toBe(
+      false,
+    );
   });
 });
