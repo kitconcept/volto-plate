@@ -4,6 +4,479 @@
 import { defineMessages } from 'react-intl';
 
 export default defineMessages({
+  'plate.accordion.accordionSettings': {
+    id: 'plate.accordion.accordionSettings',
+    defaultMessage: 'Accordion settings',
+  },
+  'plate.accordion.addBlockToPanel': {
+    id: 'plate.accordion.addBlockToPanel',
+    defaultMessage: 'Add a block to “{title}”',
+  },
+  'plate.accordion.addPanel': {
+    id: 'plate.accordion.addPanel',
+    defaultMessage: 'Add panel',
+  },
+  'plate.accordion.addPanelAtEnd': {
+    id: 'plate.accordion.addPanelAtEnd',
+    defaultMessage: 'Add a panel at the end',
+  },
+  'plate.accordion.anchor': {
+    id: 'plate.accordion.anchor',
+    defaultMessage: 'Link anchor',
+  },
+  'plate.accordion.anchorHint': {
+    id: 'plate.accordion.anchorHint',
+    defaultMessage: 'Links to #{anchor} open this panel and scroll to it.',
+  },
+  'plate.accordion.anchorTaken': {
+    id: 'plate.accordion.anchorTaken',
+    defaultMessage:
+      'Another panel already uses this anchor. Choose another one.',
+  },
+  'plate.accordion.announce.allCollapsed': {
+    id: 'plate.accordion.announce.allCollapsed',
+    defaultMessage: 'All panels collapsed',
+  },
+  'plate.accordion.announce.allExpanded': {
+    id: 'plate.accordion.announce.allExpanded',
+    defaultMessage: 'All panels expanded',
+  },
+  'plate.accordion.announce.panelAdded': {
+    id: 'plate.accordion.announce.panelAdded',
+    defaultMessage: 'Panel added at position {position} of {total}',
+  },
+  'plate.accordion.announce.panelDuplicated': {
+    id: 'plate.accordion.announce.panelDuplicated',
+    defaultMessage: 'Panel duplicated',
+  },
+  'plate.accordion.announce.panelMoved': {
+    id: 'plate.accordion.announce.panelMoved',
+    defaultMessage: 'Panel moved to position {position} of {total}',
+  },
+  'plate.accordion.behaviour': {
+    id: 'plate.accordion.behaviour',
+    defaultMessage: 'Behaviour',
+  },
+  'plate.accordion.block': {
+    id: 'plate.accordion.block',
+    defaultMessage: 'Block',
+  },
+  'plate.accordion.blockActions': {
+    id: 'plate.accordion.blockActions',
+    defaultMessage: 'Block actions',
+  },
+  'plate.accordion.blocks': {
+    id: 'plate.accordion.blocks',
+    defaultMessage: '{count} blocks',
+  },
+  'plate.accordion.collapseAll': {
+    id: 'plate.accordion.collapseAll',
+    defaultMessage: 'Collapse all',
+  },
+  'plate.accordion.collapsePanel': {
+    id: 'plate.accordion.collapsePanel',
+    defaultMessage: 'Collapse {title}',
+  },
+  'plate.accordion.copyTitle': {
+    id: 'plate.accordion.copyTitle',
+    defaultMessage: '{title} (copy)',
+  },
+  'plate.accordion.delete': {
+    id: 'plate.accordion.delete',
+    defaultMessage: 'Delete',
+  },
+  'plate.accordion.deletePanel': {
+    id: 'plate.accordion.deletePanel',
+    defaultMessage: 'Delete panel',
+  },
+  'plate.accordion.duplicate': {
+    id: 'plate.accordion.duplicate',
+    defaultMessage: 'Duplicate',
+  },
+  'plate.accordion.duplicatePanel': {
+    id: 'plate.accordion.duplicatePanel',
+    defaultMessage: 'Duplicate panel',
+  },
+  'plate.accordion.exclusive': {
+    id: 'plate.accordion.exclusive',
+    defaultMessage: 'Only one panel open at a time',
+  },
+  'plate.accordion.exclusiveHint': {
+    id: 'plate.accordion.exclusiveHint',
+    defaultMessage:
+      'Applies to the published page. While editing, panels open and close independently so you can work on several at once.',
+  },
+  'plate.accordion.expandAll': {
+    id: 'plate.accordion.expandAll',
+    defaultMessage: 'Expand all',
+  },
+  'plate.accordion.expandPanel': {
+    id: 'plate.accordion.expandPanel',
+    defaultMessage: 'Expand {title}',
+  },
+  'plate.accordion.innerImageNote': {
+    id: 'plate.accordion.innerImageNote',
+    defaultMessage:
+      "Inside an accordion, images always use the panel's full width, so size and alignment aren't offered.",
+  },
+  'plate.accordion.insertBlockAtTop': {
+    id: 'plate.accordion.insertBlockAtTop',
+    defaultMessage: 'Insert a block at the top of “{title}”',
+  },
+  'plate.accordion.insertBlockBetween': {
+    id: 'plate.accordion.insertBlockBetween',
+    defaultMessage:
+      'Insert a block between block {before} and {after} of “{title}”',
+  },
+  'plate.accordion.insertPanelBetween': {
+    id: 'plate.accordion.insertPanelBetween',
+    defaultMessage: 'Insert a panel between panels {before} and {after}',
+  },
+  'plate.accordion.label': {
+    id: 'plate.accordion.label',
+    defaultMessage: 'Accordion',
+  },
+  'plate.accordion.lastPanel': {
+    id: 'plate.accordion.lastPanel',
+    defaultMessage: 'An accordion keeps at least one panel.',
+  },
+  'plate.accordion.moveDown': {
+    id: 'plate.accordion.moveDown',
+    defaultMessage: 'Move down',
+  },
+  'plate.accordion.movePanelDown': {
+    id: 'plate.accordion.movePanelDown',
+    defaultMessage: 'Move panel down',
+  },
+  'plate.accordion.movePanelUp': {
+    id: 'plate.accordion.movePanelUp',
+    defaultMessage: 'Move panel up',
+  },
+  'plate.accordion.moveUp': {
+    id: 'plate.accordion.moveUp',
+    defaultMessage: 'Move up',
+  },
+  'plate.accordion.noNesting': {
+    id: 'plate.accordion.noNesting',
+    defaultMessage: "Accordions can't be placed inside an accordion.",
+  },
+  'plate.accordion.oneBlock': {
+    id: 'plate.accordion.oneBlock',
+    defaultMessage: '1 block',
+  },
+  'plate.accordion.onePanel': {
+    id: 'plate.accordion.onePanel',
+    defaultMessage: '1 panel',
+  },
+  'plate.accordion.opensOnLoad': {
+    id: 'plate.accordion.opensOnLoad',
+    defaultMessage: 'opens on load',
+  },
+  'plate.accordion.panel': {
+    id: 'plate.accordion.panel',
+    defaultMessage: 'Panel',
+  },
+  'plate.accordion.panelActions': {
+    id: 'plate.accordion.panelActions',
+    defaultMessage: 'Panel actions',
+  },
+  'plate.accordion.panelCount': {
+    id: 'plate.accordion.panelCount',
+    defaultMessage: '{count} panels',
+  },
+  'plate.accordion.panelCrumb': {
+    id: 'plate.accordion.panelCrumb',
+    defaultMessage: 'Panel “{title}”',
+  },
+  'plate.accordion.panelDeleted': {
+    id: 'plate.accordion.panelDeleted',
+    defaultMessage: 'Panel “{title}” deleted',
+  },
+  'plate.accordion.panelPlace': {
+    id: 'plate.accordion.panelPlace',
+    defaultMessage: '“{title}”',
+  },
+  'plate.accordion.panelPosition': {
+    id: 'plate.accordion.panelPosition',
+    defaultMessage: 'Panel {position} of {total} · {blocks}',
+  },
+  'plate.accordion.panelPositionActions': {
+    id: 'plate.accordion.panelPositionActions',
+    defaultMessage: 'Position',
+  },
+  'plate.accordion.panelSettings': {
+    id: 'plate.accordion.panelSettings',
+    defaultMessage: 'Panel settings',
+  },
+  'plate.accordion.panels': {
+    id: 'plate.accordion.panels',
+    defaultMessage: 'Panels',
+  },
+  'plate.accordion.startOpen': {
+    id: 'plate.accordion.startOpen',
+    defaultMessage: 'Open when the page loads',
+  },
+  'plate.accordion.textPlaceholder': {
+    id: 'plate.accordion.textPlaceholder',
+    defaultMessage: 'Type text, or / for other blocks',
+  },
+  'plate.accordion.title': {
+    id: 'plate.accordion.title',
+    defaultMessage: 'Title',
+  },
+  'plate.accordion.untitled': {
+    id: 'plate.accordion.untitled',
+    defaultMessage: 'Untitled',
+  },
+  'plate.accordion.untitledPanel': {
+    id: 'plate.accordion.untitledPanel',
+    defaultMessage: 'Untitled panel',
+  },
+  'plate.accordion.untitledPanelLower': {
+    id: 'plate.accordion.untitledPanelLower',
+    defaultMessage: 'untitled panel',
+  },
+  'plate.blockSettings.announce.blockDuplicated': {
+    id: 'plate.blockSettings.announce.blockDuplicated',
+    defaultMessage: 'Block duplicated',
+  },
+  'plate.blockSettings.announce.blockMoved': {
+    id: 'plate.blockSettings.announce.blockMoved',
+    defaultMessage: 'Block moved to position {position} of {total}',
+  },
+  'plate.blockSettings.announce.levelSelected': {
+    id: 'plate.blockSettings.announce.levelSelected',
+    defaultMessage: '{level} selected',
+  },
+  'plate.blockSettings.blockActions': {
+    id: 'plate.blockSettings.blockActions',
+    defaultMessage: 'Block actions',
+  },
+  'plate.blockSettings.blockDeleted': {
+    id: 'plate.blockSettings.blockDeleted',
+    defaultMessage: '{type} block deleted',
+  },
+  'plate.blockSettings.blockPosition': {
+    id: 'plate.blockSettings.blockPosition',
+    defaultMessage: 'Block {position} of {total} in {place}',
+  },
+  'plate.blockSettings.blockTypes.separator': {
+    id: 'plate.blockSettings.blockTypes.separator',
+    defaultMessage: 'Separator',
+  },
+  'plate.blockSettings.delete': {
+    id: 'plate.blockSettings.delete',
+    defaultMessage: 'Delete',
+  },
+  'plate.blockSettings.moveDown': {
+    id: 'plate.blockSettings.moveDown',
+    defaultMessage: 'Move down',
+  },
+  'plate.blockSettings.moveUp': {
+    id: 'plate.blockSettings.moveUp',
+    defaultMessage: 'Move up',
+  },
+  'plate.blockSettings.page': {
+    id: 'plate.blockSettings.page',
+    defaultMessage: 'Page',
+  },
+  'plate.blockSettings.pageHint': {
+    id: 'plate.blockSettings.pageHint',
+    defaultMessage:
+      'Click a block, or the frame or label of a block that holds other blocks, such as an accordion, to see its settings here.',
+  },
+  'plate.blockSettings.selection': {
+    id: 'plate.blockSettings.selection',
+    defaultMessage: 'Selection',
+  },
+  'plate.grid.addAfter': {
+    id: 'plate.grid.addAfter',
+    defaultMessage: 'Add column after',
+  },
+  'plate.grid.addBefore': {
+    id: 'plate.grid.addBefore',
+    defaultMessage: 'Add column before',
+  },
+  'plate.grid.addColumn': {
+    id: 'plate.grid.addColumn',
+    defaultMessage: 'Add a column',
+  },
+  'plate.grid.after': { id: 'plate.grid.after', defaultMessage: 'After' },
+  'plate.grid.announce.columnAdded': {
+    id: 'plate.grid.announce.columnAdded',
+    defaultMessage: 'Column added at position {position} of {total}',
+  },
+  'plate.grid.announce.columnDeleted': {
+    id: 'plate.grid.announce.columnDeleted',
+    defaultMessage: 'Column deleted',
+  },
+  'plate.grid.announce.columnDuplicated': {
+    id: 'plate.grid.announce.columnDuplicated',
+    defaultMessage: 'Column duplicated',
+  },
+  'plate.grid.announce.columnMoved': {
+    id: 'plate.grid.announce.columnMoved',
+    defaultMessage: 'Column moved to position {position} of {total}',
+  },
+  'plate.grid.appearance': {
+    id: 'plate.grid.appearance',
+    defaultMessage: 'Appearance',
+  },
+  'plate.grid.before': { id: 'plate.grid.before', defaultMessage: 'Before' },
+  'plate.grid.column': { id: 'plate.grid.column', defaultMessage: 'Column' },
+  'plate.grid.columnActions': {
+    id: 'plate.grid.columnActions',
+    defaultMessage: 'Column actions',
+  },
+  'plate.grid.columnCount': {
+    id: 'plate.grid.columnCount',
+    defaultMessage: '{count} columns',
+  },
+  'plate.grid.columnDeleted': {
+    id: 'plate.grid.columnDeleted',
+    defaultMessage: 'Column deleted',
+  },
+  'plate.grid.columnLabel': {
+    id: 'plate.grid.columnLabel',
+    defaultMessage: 'Column {position}',
+  },
+  'plate.grid.columnMerged': {
+    id: 'plate.grid.columnMerged',
+    defaultMessage: 'The content of column {from} moved to column {to}',
+  },
+  'plate.grid.columnN': {
+    id: 'plate.grid.columnN',
+    defaultMessage: 'Column {position}',
+  },
+  'plate.grid.columnNumber': {
+    id: 'plate.grid.columnNumber',
+    defaultMessage: 'Number of columns',
+  },
+  'plate.grid.columnOf': {
+    id: 'plate.grid.columnOf',
+    defaultMessage: 'Column {position} of {total}',
+  },
+  'plate.grid.columnPlace': {
+    id: 'plate.grid.columnPlace',
+    defaultMessage: 'column {position}',
+  },
+  'plate.grid.columnWidth': {
+    id: 'plate.grid.columnWidth',
+    defaultMessage: 'Width: {size} of {parts} parts, set by the grid layout.',
+  },
+  'plate.grid.columns': { id: 'plate.grid.columns', defaultMessage: 'Columns' },
+  'plate.grid.columnsMerged': {
+    id: 'plate.grid.columnsMerged',
+    defaultMessage:
+      'The content of columns {from} to {last} moved to column {to}',
+  },
+  'plate.grid.deleteColumn': {
+    id: 'plate.grid.deleteColumn',
+    defaultMessage: 'Delete column',
+  },
+  'plate.grid.deleteGrid': {
+    id: 'plate.grid.deleteGrid',
+    defaultMessage: 'Delete grid',
+  },
+  'plate.grid.deleteOnly': {
+    id: 'plate.grid.deleteOnly',
+    defaultMessage: 'A grid needs at least one column',
+  },
+  'plate.grid.dragColumn': {
+    id: 'plate.grid.dragColumn',
+    defaultMessage: 'Drag to reorder column {position}',
+  },
+  'plate.grid.duplicateColumn': {
+    id: 'plate.grid.duplicateColumn',
+    defaultMessage: 'Duplicate column',
+  },
+  'plate.grid.duplicateFull': {
+    id: 'plate.grid.duplicateFull',
+    defaultMessage: 'The grid has its most columns',
+  },
+  'plate.grid.emptyColumn': {
+    id: 'plate.grid.emptyColumn',
+    defaultMessage: 'Type / to add a block',
+  },
+  'plate.grid.fullHint': {
+    id: 'plate.grid.fullHint',
+    defaultMessage: 'A grid has at most {max} columns.',
+  },
+  'plate.grid.gap': { id: 'plate.grid.gap', defaultMessage: 'Gap' },
+  'plate.grid.gapLarge': { id: 'plate.grid.gapLarge', defaultMessage: 'Large' },
+  'plate.grid.gapMedium': {
+    id: 'plate.grid.gapMedium',
+    defaultMessage: 'Medium',
+  },
+  'plate.grid.gapSmall': { id: 'plate.grid.gapSmall', defaultMessage: 'Small' },
+  'plate.grid.gridActions': {
+    id: 'plate.grid.gridActions',
+    defaultMessage: 'Grid actions',
+  },
+  'plate.grid.gridDeleted': {
+    id: 'plate.grid.gridDeleted',
+    defaultMessage: 'Grid deleted',
+  },
+  'plate.grid.gridSettings': {
+    id: 'plate.grid.gridSettings',
+    defaultMessage: 'Grid settings',
+  },
+  'plate.grid.headline': {
+    id: 'plate.grid.headline',
+    defaultMessage: 'Headline',
+  },
+  'plate.grid.innerImageNote': {
+    id: 'plate.grid.innerImageNote',
+    defaultMessage:
+      "Inside a grid, an image uses its column's width, so size and alignment aren't offered.",
+  },
+  'plate.grid.innerTeaserNote': {
+    id: 'plate.grid.innerTeaserNote',
+    defaultMessage:
+      "Inside a grid, a teaser shows its image above its text, so alignment isn't offered.",
+  },
+  'plate.grid.insertColumn': {
+    id: 'plate.grid.insertColumn',
+    defaultMessage: 'Insert a column at position {position}',
+  },
+  'plate.grid.label': { id: 'plate.grid.label', defaultMessage: 'Grid' },
+  'plate.grid.layout': { id: 'plate.grid.layout', defaultMessage: 'Layout' },
+  'plate.grid.layoutName': {
+    id: 'plate.grid.layoutName',
+    defaultMessage: 'Widths {ratio}',
+  },
+  'plate.grid.moveLeft': {
+    id: 'plate.grid.moveLeft',
+    defaultMessage: 'Move left',
+  },
+  'plate.grid.moveRight': {
+    id: 'plate.grid.moveRight',
+    defaultMessage: 'Move right',
+  },
+  'plate.grid.noNesting': {
+    id: 'plate.grid.noNesting',
+    defaultMessage: "Grids can't be placed inside a grid.",
+  },
+  'plate.grid.oneColumn': {
+    id: 'plate.grid.oneColumn',
+    defaultMessage: '1 column',
+  },
+  'plate.grid.optional': {
+    id: 'plate.grid.optional',
+    defaultMessage: 'Optional',
+  },
+  'plate.grid.position': {
+    id: 'plate.grid.position',
+    defaultMessage: 'Position',
+  },
+  'plate.grid.stackHint': {
+    id: 'plate.grid.stackHint',
+    defaultMessage: "Stacking follows the grid's own width, not the screen's.",
+  },
+  'plate.grid.stackOnNarrow': {
+    id: 'plate.grid.stackOnNarrow',
+    defaultMessage: 'Stack the columns on narrow widths',
+  },
   'plate.slashMenu.groups.actions': {
     id: 'plate.slashMenu.groups.actions',
     defaultMessage: 'Actions',
@@ -19,6 +492,10 @@ export default defineMessages({
   'plate.slashMenu.groups.textBlocks': {
     id: 'plate.slashMenu.groups.textBlocks',
     defaultMessage: 'Text blocks',
+  },
+  'plate.slashMenu.items.accordion': {
+    id: 'plate.slashMenu.items.accordion',
+    defaultMessage: 'Accordion',
   },
   'plate.slashMenu.items.blockquote': {
     id: 'plate.slashMenu.items.blockquote',
@@ -39,6 +516,10 @@ export default defineMessages({
   'plate.slashMenu.items.codeBlock': {
     id: 'plate.slashMenu.items.codeBlock',
     defaultMessage: 'Code Block',
+  },
+  'plate.slashMenu.items.grid': {
+    id: 'plate.slashMenu.items.grid',
+    defaultMessage: 'Grid',
   },
   'plate.slashMenu.items.heading2': {
     id: 'plate.slashMenu.items.heading2',
@@ -96,4 +577,6 @@ export default defineMessages({
     id: 'plate.slashMenu.noResults',
     defaultMessage: 'No results',
   },
+  'plate.undo': { id: 'plate.undo', defaultMessage: 'Undo' },
+  'plate.undone': { id: 'plate.undone', defaultMessage: 'Undone' },
 });
